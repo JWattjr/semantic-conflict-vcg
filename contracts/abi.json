@@ -1,0 +1,183 @@
+{
+  "ctor": {
+    "params": [
+      [
+        "auction_id",
+        "string"
+      ],
+      [
+        "resource_description",
+        "string"
+      ],
+      [
+        "conflict_charter",
+        "string"
+      ],
+      [
+        "commit_deadline_iso",
+        "string"
+      ],
+      [
+        "reveal_deadline_iso",
+        "string"
+      ],
+      [
+        "adjudication_deadline_iso",
+        "string"
+      ]
+    ],
+    "kwparams": {}
+  },
+  "methods": {
+    "adjudicate_pair": {
+      "params": [
+        [
+          "bidder_a",
+          "string"
+        ],
+        [
+          "bidder_b",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "dict",
+      "payable": false
+    },
+    "commit_bid": {
+      "params": [
+        [
+          "commitment_hash",
+          "string"
+        ],
+        [
+          "deposit_units",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "expire": {
+      "params": [],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "dict",
+      "payable": false
+    },
+    "get_accounting": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_auction": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_bid": {
+      "params": [
+        [
+          "bidder",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_commitment_hash": {
+      "params": [
+        [
+          "bid_units",
+          "int"
+        ],
+        [
+          "spec_url",
+          "string"
+        ],
+        [
+          "expected_sha256",
+          "string"
+        ],
+        [
+          "salt",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string"
+    },
+    "get_conflict_graph": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_pair": {
+      "params": [
+        [
+          "bidder_a",
+          "string"
+        ],
+        [
+          "bidder_b",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_settlement": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "reveal_bid": {
+      "params": [
+        [
+          "bid_units",
+          "int"
+        ],
+        [
+          "spec_url",
+          "string"
+        ],
+        [
+          "expected_sha256",
+          "string"
+        ],
+        [
+          "salt",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "settle": {
+      "params": [],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "dict",
+      "payable": false
+    },
+    "withdraw": {
+      "params": [],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "int",
+      "payable": false
+    }
+  }
+}
