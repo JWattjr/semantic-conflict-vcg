@@ -1,0 +1,6 @@
+Proposal Title: Midday Acoustic and Air-Quality Sensor Calibration
+Venue: Civic Commons Main Hall
+Date: 2027-06-15
+Schedule: 12:00 UTC to 13:15 UTC, with complete equipment removal finished by 13:15 UTC.
+Spatial Footprint: Center floor of the Main Hall with two portable calibration tripods; completely vacated by 13:15 UTC.
+Operational Notes: Complete standalone calibration plan releasing an odorless tracer-gas pulse at 12:30 UTC to test hall airflow sensors. Whether residual tracer-gas dissipation interferes with immediately adjacent pre-12:00 or post-13:15 events depends on the hall HVAC air-change rate, which is an external facility parameter not stated in any proposal text.

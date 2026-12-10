@@ -29,6 +29,18 @@
     "kwparams": {}
   },
   "methods": {
+    "adjudicate_bidder": {
+      "params": [
+        [
+          "bidder",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "dict",
+      "payable": false
+    },
     "adjudicate_pair": {
       "params": [
         [
@@ -81,6 +93,17 @@
       "ret": "dict"
     },
     "get_bid": {
+      "params": [
+        [
+          "bidder",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_bidder_assessment": {
       "params": [
         [
           "bidder",
