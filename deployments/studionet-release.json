@@ -1,5 +1,7 @@
 {
   "project": "SemanticConflictVCG",
+  "revision": "v2-bidder-eligibility",
+  "historical_v1_manifest": "deployments/historical-v1-studionet-release.json",
   "network": {
     "name": "GenLayer StudioNet",
     "chain_id": 61999,
@@ -8,83 +10,104 @@
   },
   "source": {
     "repo": "https://github.com/JWattjr/semantic-conflict-vcg",
-    "deployed_commit": "2b1e977e2d81fb2c9d6245295006c26877e3ed0b",
-    "local_head_at_run": "2b1e977e2d81fb2c9d6245295006c26877e3ed0b",
+    "deployed_commit": "4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78",
     "contract_path": "contracts/semantic_conflict_vcg.py",
-    "pinned_source_url": "https://github.com/JWattjr/semantic-conflict-vcg/blob/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/contracts/semantic_conflict_vcg.py",
-    "git_blob_hash": "d345243dcd9b2737b306173733f0aa80ce1d1e47",
-    "local_sha256": "18df6e4f361d5878db883ec810b6fba69e2b7f58ffc3b4f633998258ad8f5f59",
-    "local_bytes": 30671,
+    "pinned_source_url": "https://github.com/JWattjr/semantic-conflict-vcg/blob/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/contracts/semantic_conflict_vcg.py",
+    "pinned_raw_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/contracts/semantic_conflict_vcg.py",
+    "git_blob_hash": "ee056b159fb4eec203cceae0046fc8050956740c",
+    "local_sha256": "adc63de4b42280a36cbc25652eaa7bfbbe66fa68ff3238dd572065294a4eea3a",
+    "local_bytes": 39915,
     "runner": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6"
   },
   "toolchain": {
     "python": "3.14.2",
     "genlayer_py_live": "0.19.2",
     "genlayer_test_direct": "0.30.0rc2",
-    "genvm_linter": "0.11.1rc2"
+    "genvm_linter": "0.11.1rc2",
+    "pytest": "9.1.1"
   },
   "actors": {
-    "owner": "0x8ccb90ce4f19b8ef90624b6b2b893ba7b2c00165",
-    "p1": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-    "p2": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-    "p3": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-    "p4": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-    "outsider": "0x95929960a9a7af50e92b97f67d5b2c28cde43770"
+    "owner": "0x9d800f82b4368055458066982f0cfdcc22a67295",
+    "p1": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+    "p2": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+    "p3": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+    "p4": "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+    "p5": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+    "outsider": "0x73eaadd294bbbc7080d7c71d615c9038994d92e1"
   },
   "deadlines": {
-    "commit_deadline_ts": 1796913982,
-    "commit_deadline_iso": "2026-12-10T14:46:22Z",
-    "reveal_deadline_ts": 1796914432,
-    "reveal_deadline_iso": "2026-12-10T14:53:52Z",
-    "adjudication_deadline_ts": 1796916832,
-    "adjudication_deadline_iso": "2026-12-10T15:33:52Z"
+    "commit_deadline_ts": 1796923456,
+    "commit_deadline_iso": "2026-12-10T17:24:16Z",
+    "reveal_deadline_ts": 1796923976,
+    "reveal_deadline_iso": "2026-12-10T17:32:56Z",
+    "adjudication_deadline_ts": 1796927576,
+    "adjudication_deadline_iso": "2026-12-10T18:32:56Z"
   },
   "constructor_args": [
-    "hall-2027-06-15-live",
+    "hall-2027-06-15-v2-live",
     "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15).",
-    "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE.",
-    "2026-12-10T14:46:22Z",
-    "2026-12-10T14:53:52Z",
-    "2026-12-10T15:33:52Z"
+    "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference.",
+    "2026-12-10T17:24:16Z",
+    "2026-12-10T17:32:56Z",
+    "2026-12-10T18:32:56Z"
   ],
   "contract": {
-    "address": "0xC5Afaf1bCD6A2536C384802E7E9F085073cb4AC5",
-    "explorer_url": "https://explorer-studio.genlayer.com/address/0xC5Afaf1bCD6A2536C384802E7E9F085073cb4AC5",
-    "deployed_sha256": "18df6e4f361d5878db883ec810b6fba69e2b7f58ffc3b4f633998258ad8f5f59",
-    "byte_identical_to_local_and_git_blob": true
+    "address": "0xE41f6Cf0B34bd78efc001C1C1e965E5E6c25477C",
+    "explorer_url": "https://explorer-studio.genlayer.com/address/0xE41f6Cf0B34bd78efc001C1C1e965E5E6c25477C",
+    "deployed_sha256": "adc63de4b42280a36cbc25652eaa7bfbbe66fa68ff3238dd572065294a4eea3a",
+    "deployed_bytes": 39915,
+    "byte_identical_to_local_and_github_raw": true
   },
   "fixtures": {
     "p1": {
       "file": "p1_morning_recital.txt",
-      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt",
-      "sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt",
+      "declared_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+      "actual_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+      "intentional_digest_mismatch": false,
       "raw_bytes": 479,
       "bid_units": 60,
       "deposit_units": 80
     },
     "p2": {
       "file": "p2_afternoon_workshop.txt",
-      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt",
-      "sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt",
+      "declared_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+      "actual_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+      "intentional_digest_mismatch": false,
       "raw_bytes": 466,
       "bid_units": 50,
       "deposit_units": 50
     },
     "p3": {
       "file": "p3_fullday_rigging.txt",
-      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt",
-      "sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt",
+      "declared_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+      "actual_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+      "intentional_digest_mismatch": false,
       "raw_bytes": 545,
       "bid_units": 90,
       "deposit_units": 90
     },
     "p4": {
       "file": "p4_ambiguous_tbd.txt",
-      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt",
-      "sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
+      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p4_ambiguous_tbd.txt",
+      "declared_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "actual_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
+      "intentional_digest_mismatch": true,
       "raw_bytes": 384,
-      "bid_units": 70,
-      "deposit_units": 70
+      "bid_units": 120,
+      "deposit_units": 120
+    },
+    "p5": {
+      "file": "p5_midday_hvac_test.txt",
+      "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt",
+      "declared_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+      "actual_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+      "intentional_digest_mismatch": false,
+      "raw_bytes": 686,
+      "bid_units": 35,
+      "deposit_units": 35
     }
   },
   "transactions": [
@@ -92,103 +115,104 @@
       "operation": "01_deploy",
       "method": "deploy",
       "args": [
-        "hall-2027-06-15-live",
+        "hall-2027-06-15-v2-live",
         "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15).",
-        "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE.",
-        "2026-12-10T14:46:22Z",
-        "2026-12-10T14:53:52Z",
-        "2026-12-10T15:33:52Z"
+        "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference.",
+        "2026-12-10T17:24:16Z",
+        "2026-12-10T17:32:56Z",
+        "2026-12-10T18:32:56Z"
       ],
-      "actor": "0x8cCb90cE4f19B8Ef90624b6b2b893BA7b2c00165",
+      "actor": "0x9d800F82b4368055458066982f0CFDcc22a67295",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:39:41.662971+00:00",
-      "hash": "0x482a9f5a1e868fee468720f88f5f18b0dae19cf219740ae6833dd97c1c527462",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x482a9f5a1e868fee468720f88f5f18b0dae19cf219740ae6833dd97c1c527462",
-      "submitted_at_utc": "2026-12-10T14:39:50.483194+00:00",
+      "started_at_utc": "2026-12-10T17:16:15.389015+00:00",
+      "hash": "0xa1eb84ec05f94b055bc727c132edc78ac99b51495dcd6885031ae73074c460f1",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xa1eb84ec05f94b055bc727c132edc78ac99b51495dcd6885031ae73074c460f1",
+      "submitted_at_utc": "2026-12-10T17:16:24.200886+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:39:58.300060+00:00",
+      "accepted_at_utc": "2026-12-10T17:16:27.127779+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "AGREE": 4,
-        "IDLE": 1
+        "IDLE": 2,
+        "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:40:27.376549+00:00",
-      "contract_address": "0xC5Afaf1bCD6A2536C384802E7E9F085073cb4AC5"
+      "finalized_at_utc": "2026-12-10T17:17:02.096537+00:00",
+      "contract_address": "0xE41f6Cf0B34bd78efc001C1C1e965E5E6c25477C"
     },
     {
       "operation": "02_commit_p1",
       "method": "commit_bid",
       "args": [
-        "sha256:993654a8905a5242b1b863a26472c028965965ebc5e66ce9479a6baa1ee60c8b",
+        "sha256:d54832c1ed059e3cd4d18494ddaaec3660450afceec974b1ed6026d89ca756b6",
         80
       ],
-      "actor": "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
+      "actor": "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:40:32.411835+00:00",
-      "hash": "0x56f139928d2b82ad6b1af90433a67fe17e768981508c99a0071f0f6a9f8a3f97",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x56f139928d2b82ad6b1af90433a67fe17e768981508c99a0071f0f6a9f8a3f97",
-      "submitted_at_utc": "2026-12-10T14:40:39.478965+00:00",
+      "started_at_utc": "2026-12-10T17:17:07.392788+00:00",
+      "hash": "0x4062c2ea09e449a965268146bab396d41438cfaf73349c34a94da8a26ef45156",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x4062c2ea09e449a965268146bab396d41438cfaf73349c34a94da8a26ef45156",
+      "submitted_at_utc": "2026-12-10T17:17:15.019802+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:40:47.119879+00:00",
+      "accepted_at_utc": "2026-12-10T17:17:22.791012+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "AGREE": 5
+        "IDLE": 2,
+        "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:41:20.610680+00:00"
+      "finalized_at_utc": "2026-12-10T17:17:57.260744+00:00"
     },
     {
       "operation": "03_commit_p2",
       "method": "commit_bid",
       "args": [
-        "sha256:b1c236800bb36a0e398bda1fdb1781f7e5341d42d2de8feda35ada6e8c879cdd",
+        "sha256:0af055a1dfde8f0c6eabf9a73d501be92442b24b172397888bdfe56acaa76c5e",
         50
       ],
-      "actor": "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87",
+      "actor": "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:41:22.107319+00:00",
-      "hash": "0x5b6a88ff5b00bb191b6b6bcac1cfe3d46978a4187593cef9f51b33205acc9297",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x5b6a88ff5b00bb191b6b6bcac1cfe3d46978a4187593cef9f51b33205acc9297",
-      "submitted_at_utc": "2026-12-10T14:41:29.073111+00:00",
+      "started_at_utc": "2026-12-10T17:17:58.943207+00:00",
+      "hash": "0x3adf14aa2fc313300518d03da03993d433b335bb9313a0c92a9508364bed73e5",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3adf14aa2fc313300518d03da03993d433b335bb9313a0c92a9508364bed73e5",
+      "submitted_at_utc": "2026-12-10T17:18:06.413361+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:41:32.743388+00:00",
+      "accepted_at_utc": "2026-12-10T17:18:14.183037+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "AGREE": 3,
-        "IDLE": 2
+        "AGREE": 4,
+        "IDLE": 1
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:42:06.090364+00:00"
+      "finalized_at_utc": "2026-12-10T17:18:42.682174+00:00"
     },
     {
       "operation": "04_commit_p3",
       "method": "commit_bid",
       "args": [
-        "sha256:dc56a3bd395ee8565ed39af8e1244cd1ad47f3350e848333bafc7cc555ed99f4",
+        "sha256:6edc8d1cd311c971f15687974d4b24c896ce4659fb049a291dbe809c4e9a520c",
         90
       ],
-      "actor": "0x73fbD180d57E18661F2DD7667A7081127aea6455",
+      "actor": "0xeca13C94ec52d44eD67f816F83506670D17e0fd1",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:42:07.462995+00:00",
-      "hash": "0x34b47b2ea567a87f2095b6730910f27f3e3773a3bb2018bb8c9c1ce4fc4ce553",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x34b47b2ea567a87f2095b6730910f27f3e3773a3bb2018bb8c9c1ce4fc4ce553",
-      "submitted_at_utc": "2026-12-10T14:42:14.561735+00:00",
+      "started_at_utc": "2026-12-10T17:18:44.275479+00:00",
+      "hash": "0x13bc21109fcddd70617ec0a8fa5119ba18ead4a7c2230ea6b1a7623ebece15f1",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x13bc21109fcddd70617ec0a8fa5119ba18ead4a7c2230ea6b1a7623ebece15f1",
+      "submitted_at_utc": "2026-12-10T17:18:51.719980+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:42:16.976465+00:00",
+      "accepted_at_utc": "2026-12-10T17:18:54.240128+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -198,53 +222,80 @@
         "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:42:50.828436+00:00"
+      "finalized_at_utc": "2026-12-10T17:19:28.309293+00:00"
     },
     {
       "operation": "05_commit_p4",
       "method": "commit_bid",
       "args": [
-        "sha256:0042602e01e618f7868722b4982efa488aef8b0df45329c385fc46fe8f5e5754",
-        70
+        "sha256:2553084446936bae67ac5f83a5d1766398dc8071a0d56c2bd76080fb237709f8",
+        120
       ],
-      "actor": "0xb144B655669fd91Fd6CEB0e5962d1FA97Ee341A7",
+      "actor": "0x101F3bF91ED0591EbB3ff32899c90C59a4E07aA2",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:42:52.437315+00:00",
-      "hash": "0xd2480b615745540916afaad699c329cd26cfed3d5d4e159ad684d5f9032d9d4a",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd2480b615745540916afaad699c329cd26cfed3d5d4e159ad684d5f9032d9d4a",
-      "submitted_at_utc": "2026-12-10T14:42:59.590337+00:00",
+      "started_at_utc": "2026-12-10T17:19:29.770354+00:00",
+      "hash": "0x64756a8bf62b8faa65bcd535fe65249eb0e08be9a6905db732c17db67b6c4dbc",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x64756a8bf62b8faa65bcd535fe65249eb0e08be9a6905db732c17db67b6c4dbc",
+      "submitted_at_utc": "2026-12-10T17:19:37.227798+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:43:01.984439+00:00",
+      "accepted_at_utc": "2026-12-10T17:20:16.164342+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "IDLE": 1,
-        "AGREE": 4
+        "AGREE": 3,
+        "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:43:35.735183+00:00"
+      "finalized_at_utc": "2026-12-10T17:20:50.177325+00:00"
     },
     {
-      "operation": "06_expected_fail_forged_reveal_p1",
+      "operation": "06_commit_p5",
+      "method": "commit_bid",
+      "args": [
+        "sha256:da0a36361f22120150a39b7eac9979b873b6503d0c4c6a8b200261e603eb5b79",
+        35
+      ],
+      "actor": "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:20:51.779555+00:00",
+      "hash": "0x060c8b792c289bec68c5bb8044b702e3147f78f05e1911677cf35e755d2e9177",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x060c8b792c289bec68c5bb8044b702e3147f78f05e1911677cf35e755d2e9177",
+      "submitted_at_utc": "2026-12-10T17:20:59.451931+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:21:07.535673+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:21:36.172704+00:00"
+    },
+    {
+      "operation": "07_expected_fail_forged_reveal_p1",
       "method": "reveal_bid",
       "args": [
         61,
-        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt",
+        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt",
         "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "REDACTED_SALT"
       ],
-      "actor": "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
+      "actor": "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
       "expected_failure": true,
       "expected_error_hint": "reveal does not match bidder-bound commitment",
-      "started_at_utc": "2026-12-10T14:46:24.357650+00:00",
-      "hash": "0x9a369783a7103bbd7033a2a40ab41c24ae5892874c5affa306967fe7300073f8",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x9a369783a7103bbd7033a2a40ab41c24ae5892874c5affa306967fe7300073f8",
-      "submitted_at_utc": "2026-12-10T14:46:31.643155+00:00",
+      "started_at_utc": "2026-12-10T17:24:16.932251+00:00",
+      "hash": "0x6c5b8ac949822803c90dba794ea29d185c37c841de7905060d6c509188eb8e35",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x6c5b8ac949822803c90dba794ea29d185c37c841de7905060d6c509188eb8e35",
+      "submitted_at_utc": "2026-12-10T17:24:24.197465+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:46:33.964873+00:00",
+      "accepted_at_utc": "2026-12-10T17:24:26.635416+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -254,113 +305,55 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:47:07.554714+00:00"
+      "finalized_at_utc": "2026-12-10T17:25:00.549285+00:00"
     },
     {
-      "operation": "07_reveal_p1",
+      "operation": "08_reveal_p1",
       "method": "reveal_bid",
       "args": [
         60,
-        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt",
+        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt",
         "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "REDACTED_SALT"
       ],
-      "actor": "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
+      "actor": "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:47:07.558813+00:00",
-      "hash": "0x29ac7ed33b04b703ef20a192f4c5831568563c6e4e2cb855ca2ab68c5293a5b2",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x29ac7ed33b04b703ef20a192f4c5831568563c6e4e2cb855ca2ab68c5293a5b2",
-      "submitted_at_utc": "2026-12-10T14:47:14.567659+00:00",
+      "started_at_utc": "2026-12-10T17:25:00.555931+00:00",
+      "hash": "0x57e2036752a3f92767a18534dc3b429b27fd27f6443d2ad14343630ae3110198",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x57e2036752a3f92767a18534dc3b429b27fd27f6443d2ad14343630ae3110198",
+      "submitted_at_utc": "2026-12-10T17:25:07.796008+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:47:22.206727+00:00",
+      "accepted_at_utc": "2026-12-10T17:25:15.462382+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "AGREE": 4,
-        "IDLE": 1
+        "IDLE": 2,
+        "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:47:46.810606+00:00"
+      "finalized_at_utc": "2026-12-10T17:25:45.449928+00:00"
     },
     {
-      "operation": "08_reveal_p2",
+      "operation": "09_reveal_p2",
       "method": "reveal_bid",
       "args": [
         50,
-        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt",
+        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt",
         "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
         "REDACTED_SALT"
       ],
-      "actor": "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87",
+      "actor": "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:47:46.815778+00:00",
-      "hash": "0xf7ce4e89fd5fc42310c51be886b176d2609b7217e5b282c6d2803484ef875c27",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xf7ce4e89fd5fc42310c51be886b176d2609b7217e5b282c6d2803484ef875c27",
-      "submitted_at_utc": "2026-12-10T14:47:53.872301+00:00",
+      "started_at_utc": "2026-12-10T17:25:45.455247+00:00",
+      "hash": "0xbe62c3580451b6bad43c359c4c19be0f4563adaac0a9805004f8d77bd5b19946",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xbe62c3580451b6bad43c359c4c19be0f4563adaac0a9805004f8d77bd5b19946",
+      "submitted_at_utc": "2026-12-10T17:25:52.994099+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:47:56.209034+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 4,
-        "IDLE": 1
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:48:29.608213+00:00"
-    },
-    {
-      "operation": "09_reveal_p3",
-      "method": "reveal_bid",
-      "args": [
-        90,
-        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt",
-        "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "REDACTED_SALT"
-      ],
-      "actor": "0x73fbD180d57E18661F2DD7667A7081127aea6455",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:48:29.612525+00:00",
-      "hash": "0xedb727ff9c9bdf7b15d34739d3fec8f5b886600cccb1cf6e10317da4e455ed4c",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xedb727ff9c9bdf7b15d34739d3fec8f5b886600cccb1cf6e10317da4e455ed4c",
-      "submitted_at_utc": "2026-12-10T14:48:36.569044+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:48:44.156682+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 4,
-        "IDLE": 1
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:49:12.926681+00:00"
-    },
-    {
-      "operation": "10_reveal_p4",
-      "method": "reveal_bid",
-      "args": [
-        70,
-        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt",
-        "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "REDACTED_SALT"
-      ],
-      "actor": "0xb144B655669fd91Fd6CEB0e5962d1FA97Ee341A7",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:49:12.931138+00:00",
-      "hash": "0xa3e8c2affb78caee88d7503da4b5d8dc00769e6d355e58be77fdb03122ad10c1",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xa3e8c2affb78caee88d7503da4b5d8dc00769e6d355e58be77fdb03122ad10c1",
-      "submitted_at_utc": "2026-12-10T14:49:20.304858+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:49:27.767202+00:00",
+      "accepted_at_utc": "2026-12-10T17:26:00.722550+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -370,48 +363,160 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:49:55.972112+00:00"
+      "finalized_at_utc": "2026-12-10T17:26:29.307253+00:00"
     },
     {
-      "operation": "11_expected_fail_premature_settle",
+      "operation": "10_reveal_p3",
+      "method": "reveal_bid",
+      "args": [
+        90,
+        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt",
+        "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "REDACTED_SALT"
+      ],
+      "actor": "0xeca13C94ec52d44eD67f816F83506670D17e0fd1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:26:29.311104+00:00",
+      "hash": "0x0966f65c70c27fbc218e68c73a87fb6f8af710e54634039b69a9fb0ba20fa3a3",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x0966f65c70c27fbc218e68c73a87fb6f8af710e54634039b69a9fb0ba20fa3a3",
+      "submitted_at_utc": "2026-12-10T17:26:37.026394+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:26:44.748994+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 4,
+        "IDLE": 1
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:27:14.280725+00:00"
+    },
+    {
+      "operation": "11_reveal_p4",
+      "method": "reveal_bid",
+      "args": [
+        120,
+        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p4_ambiguous_tbd.txt",
+        "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "REDACTED_SALT"
+      ],
+      "actor": "0x101F3bF91ED0591EbB3ff32899c90C59a4E07aA2",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:27:14.286039+00:00",
+      "hash": "0x757b0f5be8782eaf5a3256ee3e09642860d458652717c74ab1a2be0c01ab83de",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x757b0f5be8782eaf5a3256ee3e09642860d458652717c74ab1a2be0c01ab83de",
+      "submitted_at_utc": "2026-12-10T17:27:21.584925+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:27:37.880535+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:28:01.778406+00:00"
+    },
+    {
+      "operation": "12_reveal_p5",
+      "method": "reveal_bid",
+      "args": [
+        35,
+        "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt",
+        "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "REDACTED_SALT"
+      ],
+      "actor": "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:28:01.784529+00:00",
+      "hash": "0x8c85d462454a0377da5d624de8fd0864f79368deb0ddd358dd5d1409f4c82ac3",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x8c85d462454a0377da5d624de8fd0864f79368deb0ddd358dd5d1409f4c82ac3",
+      "submitted_at_utc": "2026-12-10T17:28:08.967040+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:28:16.670523+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 4,
+        "IDLE": 1
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:28:45.345323+00:00"
+    },
+    {
+      "operation": "13_expected_fail_premature_settle",
       "method": "settle",
       "args": [],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
       "expected_failure": true,
-      "expected_error_hint": "must be adjudicated before settlement",
-      "started_at_utc": "2026-12-10T14:53:53.939351+00:00",
-      "hash": "0xbb828994020e190d4228fa0908ebd4d8c7004743e0b9d3aeba8f80a148c12c78",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xbb828994020e190d4228fa0908ebd4d8c7004743e0b9d3aeba8f80a148c12c78",
-      "submitted_at_utc": "2026-12-10T14:54:01.129486+00:00",
+      "expected_error_hint": "must complete eligibility adjudication",
+      "started_at_utc": "2026-12-10T17:32:57.223178+00:00",
+      "hash": "0x3e06ac7fa60ca6c74c3ce456d6578b37d0711d8cc642b4e926607686b7209148",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3e06ac7fa60ca6c74c3ce456d6578b37d0711d8cc642b4e926607686b7209148",
+      "submitted_at_utc": "2026-12-10T17:33:04.714749+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:54:03.541892+00:00",
+      "accepted_at_utc": "2026-12-10T17:33:12.848836+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "ERROR",
       "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:33:41.508422+00:00"
+    },
+    {
+      "operation": "14_adjudicate_bidder_p1",
+      "method": "adjudicate_bidder",
+      "args": [
+        "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:33:41.513363+00:00",
+      "hash": "0xe09bce6ef2bde1c59e145da380aaaf12cd8e5243d9341a3cfb8050057bff273a",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xe09bce6ef2bde1c59e145da380aaaf12cd8e5243d9341a3cfb8050057bff273a",
+      "submitted_at_utc": "2026-12-10T17:33:48.675222+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:34:01.699105+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
         "IDLE": 2,
         "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:54:36.906374+00:00"
+      "finalized_at_utc": "2026-12-10T17:34:30.429441+00:00"
     },
     {
-      "operation": "12_adjudicate_p1_p2",
-      "method": "adjudicate_pair",
+      "operation": "15_adjudicate_bidder_p2",
+      "method": "adjudicate_bidder",
       "args": [
-        "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
-        "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87"
+        "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25"
       ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:54:36.911347+00:00",
-      "hash": "0xc436082011aade4a5f174854bb1ae92931844dfecc072a00eb0139ff5d36f9e1",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc436082011aade4a5f174854bb1ae92931844dfecc072a00eb0139ff5d36f9e1",
-      "submitted_at_utc": "2026-12-10T14:54:43.848413+00:00",
+      "started_at_utc": "2026-12-10T17:34:31.979405+00:00",
+      "hash": "0xb63b0e13248a5f780f82defa3b8d32c6b1150e958bcc51f3e7415d0ce1c50c98",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xb63b0e13248a5f780f82defa3b8d32c6b1150e958bcc51f3e7415d0ce1c50c98",
+      "submitted_at_utc": "2026-12-10T17:34:39.280036+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:54:51.381061+00:00",
+      "accepted_at_utc": "2026-12-10T17:34:52.285721+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -421,24 +526,23 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:55:21.403648+00:00"
+      "finalized_at_utc": "2026-12-10T17:35:26.599944+00:00"
     },
     {
-      "operation": "13_adjudicate_p1_p3",
-      "method": "adjudicate_pair",
+      "operation": "16_adjudicate_bidder_p3",
+      "method": "adjudicate_bidder",
       "args": [
-        "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
-        "0x73fbD180d57E18661F2DD7667A7081127aea6455"
+        "0xeca13C94ec52d44eD67f816F83506670D17e0fd1"
       ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:55:22.972376+00:00",
-      "hash": "0xd477ed426652dd094730c6dc3ae2798d3dc96a161a68dac18bf6e4c969d467fd",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd477ed426652dd094730c6dc3ae2798d3dc96a161a68dac18bf6e4c969d467fd",
-      "submitted_at_utc": "2026-12-10T14:55:29.940479+00:00",
+      "started_at_utc": "2026-12-10T17:35:28.490182+00:00",
+      "hash": "0xcb563eb1db2b8d1311a3af5a141bd31a6aa411dccf0e20bfcdf4bb5976f3f925",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xcb563eb1db2b8d1311a3af5a141bd31a6aa411dccf0e20bfcdf4bb5976f3f925",
+      "submitted_at_utc": "2026-12-10T17:35:35.803468+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:55:37.433435+00:00",
+      "accepted_at_utc": "2026-12-10T17:35:48.791867+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -448,24 +552,238 @@
         "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:56:11.078309+00:00"
+      "finalized_at_utc": "2026-12-10T17:36:22.752697+00:00"
     },
     {
-      "operation": "14_adjudicate_p2_p3",
-      "method": "adjudicate_pair",
+      "operation": "17_adjudicate_bidder_p4",
+      "method": "adjudicate_bidder",
       "args": [
-        "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87",
-        "0x73fbD180d57E18661F2DD7667A7081127aea6455"
+        "0x101F3bF91ED0591EbB3ff32899c90C59a4E07aA2"
       ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:56:12.619873+00:00",
-      "hash": "0xfddd318adc1f31a66fc5db2395336485a193de2219a917e870d8129ed0c54963",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xfddd318adc1f31a66fc5db2395336485a193de2219a917e870d8129ed0c54963",
-      "submitted_at_utc": "2026-12-10T14:56:19.741283+00:00",
+      "started_at_utc": "2026-12-10T17:36:24.328150+00:00",
+      "hash": "0xcbb156db30d84c4a1fc526e3897a5b916a88cd7c290e54da0d291eafe27dd167",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xcbb156db30d84c4a1fc526e3897a5b916a88cd7c290e54da0d291eafe27dd167",
+      "submitted_at_utc": "2026-12-10T17:36:31.724897+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:56:32.632660+00:00",
+      "accepted_at_utc": "2026-12-10T17:36:39.334346+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:37:08.350000+00:00"
+    },
+    {
+      "operation": "18_adjudicate_bidder_p5",
+      "method": "adjudicate_bidder",
+      "args": [
+        "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:37:09.964395+00:00",
+      "hash": "0x102f8466eebbd3667ac1fc0ee841b13911c231fc14a38ec23803601029e6daa8",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x102f8466eebbd3667ac1fc0ee841b13911c231fc14a38ec23803601029e6daa8",
+      "submitted_at_utc": "2026-12-10T17:37:17.148048+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:37:29.969192+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:37:58.478153+00:00"
+    },
+    {
+      "operation": "19_expected_fail_pair_with_ineligible_p4",
+      "method": "adjudicate_pair",
+      "args": [
+        "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
+        "0x101F3bF91ED0591EbB3ff32899c90C59a4E07aA2"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": true,
+      "expected_error_hint": "independently eligible bidders",
+      "started_at_utc": "2026-12-10T17:38:00.195050+00:00",
+      "hash": "0x3ced8db8abea32e9ee00f939ed42ff03e18ce237724c28d4e82bfb9e915cc798",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3ced8db8abea32e9ee00f939ed42ff03e18ce237724c28d4e82bfb9e915cc798",
+      "submitted_at_utc": "2026-12-10T17:38:07.380210+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:38:09.904735+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:38:43.662092+00:00"
+    },
+    {
+      "operation": "20_adjudicate_pair_p1_p2",
+      "method": "adjudicate_pair",
+      "args": [
+        "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
+        "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:38:43.667876+00:00",
+      "hash": "0xc7961f9fbd782a29ea27550ce2b82002c517dfce322f73596aa207ee94c33aa4",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc7961f9fbd782a29ea27550ce2b82002c517dfce322f73596aa207ee94c33aa4",
+      "submitted_at_utc": "2026-12-10T17:38:51.189357+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:39:04.142994+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:39:32.829388+00:00"
+    },
+    {
+      "operation": "21_adjudicate_pair_p1_p3",
+      "method": "adjudicate_pair",
+      "args": [
+        "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
+        "0xeca13C94ec52d44eD67f816F83506670D17e0fd1"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:39:34.269094+00:00",
+      "hash": "0x679b75a02faff4ec574ef978ee894c746960713b2b1cced19a411b505c513410",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x679b75a02faff4ec574ef978ee894c746960713b2b1cced19a411b505c513410",
+      "submitted_at_utc": "2026-12-10T17:39:41.630664+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:39:49.271453+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:40:22.904819+00:00"
+    },
+    {
+      "operation": "22_adjudicate_pair_p2_p3",
+      "method": "adjudicate_pair",
+      "args": [
+        "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25",
+        "0xeca13C94ec52d44eD67f816F83506670D17e0fd1"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:40:24.458994+00:00",
+      "hash": "0xc715791e0589602626f830daa6e853c70368c93107916ff221292b8226d3dbe9",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc715791e0589602626f830daa6e853c70368c93107916ff221292b8226d3dbe9",
+      "submitted_at_utc": "2026-12-10T17:40:32.126944+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:40:55.693062+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:41:29.813892+00:00"
+    },
+    {
+      "operation": "23_adjudicate_pair_p3_p5",
+      "method": "adjudicate_pair",
+      "args": [
+        "0xeca13C94ec52d44eD67f816F83506670D17e0fd1",
+        "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:41:31.407878+00:00",
+      "hash": "0x8c0dbf66d6d945c29397487713cfd7d1970e118825597f8debc19f1da3ce99fe",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x8c0dbf66d6d945c29397487713cfd7d1970e118825597f8debc19f1da3ce99fe",
+      "submitted_at_utc": "2026-12-10T17:41:38.823734+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:41:46.428336+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:42:20.398688+00:00"
+    },
+    {
+      "operation": "24_adjudicate_pair_p1_p5",
+      "method": "adjudicate_pair",
+      "args": [
+        "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
+        "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:42:21.983127+00:00",
+      "hash": "0x3d70d4cc4b3a53982d205cbb5d4f7c3f0e6e707e6c2194bf33257d3ada3503d7",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3d70d4cc4b3a53982d205cbb5d4f7c3f0e6e707e6c2194bf33257d3ada3503d7",
+      "submitted_at_utc": "2026-12-10T17:42:29.204876+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:42:47.350287+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:43:16.350528+00:00"
+    },
+    {
+      "operation": "25_adjudicate_pair_p2_p5",
+      "method": "adjudicate_pair",
+      "args": [
+        "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25",
+        "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78"
+      ],
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:43:17.887765+00:00",
+      "hash": "0x6aa2069805d22468ff6c5d47b33cfed4202d782868f02252dd714a38814487cc",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x6aa2069805d22468ff6c5d47b33cfed4202d782868f02252dd714a38814487cc",
+      "submitted_at_utc": "2026-12-10T17:43:25.044660+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:43:48.557206+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -476,105 +794,24 @@
         "IDLE": 1
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:57:06.070180+00:00"
+      "finalized_at_utc": "2026-12-10T17:44:22.417643+00:00"
     },
     {
-      "operation": "15_adjudicate_p1_p4",
+      "operation": "26_expected_fail_duplicate_pair_p2_p1",
       "method": "adjudicate_pair",
       "args": [
-        "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
-        "0xb144B655669fd91Fd6CEB0e5962d1FA97Ee341A7"
+        "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25",
+        "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac"
       ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:57:07.420417+00:00",
-      "hash": "0xe0f19c8b7be106fe6a30a94ade100d0b44305020bf850b470ad73385fdabf0e6",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xe0f19c8b7be106fe6a30a94ade100d0b44305020bf850b470ad73385fdabf0e6",
-      "submitted_at_utc": "2026-12-10T14:57:14.553989+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:57:21.970939+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:57:50.141284+00:00"
-    },
-    {
-      "operation": "16_adjudicate_p2_p4",
-      "method": "adjudicate_pair",
-      "args": [
-        "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87",
-        "0xb144B655669fd91Fd6CEB0e5962d1FA97Ee341A7"
-      ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:57:51.687614+00:00",
-      "hash": "0x03ee0ec9dd773f3368c17d26670432f5964b9b56e7be004e7fd9970859239760",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x03ee0ec9dd773f3368c17d26670432f5964b9b56e7be004e7fd9970859239760",
-      "submitted_at_utc": "2026-12-10T14:57:58.787629+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:58:11.462777+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:58:39.740941+00:00"
-    },
-    {
-      "operation": "17_adjudicate_p3_p4",
-      "method": "adjudicate_pair",
-      "args": [
-        "0x73fbD180d57E18661F2DD7667A7081127aea6455",
-        "0xb144B655669fd91Fd6CEB0e5962d1FA97Ee341A7"
-      ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:58:41.090693+00:00",
-      "hash": "0x0ecbc26caa8d0b4e6691ea3d7c90e803b6cc4ecd7c79cefeea15f79f5f8ed960",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x0ecbc26caa8d0b4e6691ea3d7c90e803b6cc4ecd7c79cefeea15f79f5f8ed960",
-      "submitted_at_utc": "2026-12-10T14:58:47.994026+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:59:05.924480+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:59:34.466703+00:00"
-    },
-    {
-      "operation": "18_expected_fail_duplicate_pair_p2_p1",
-      "method": "adjudicate_pair",
-      "args": [
-        "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87",
-        "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F"
-      ],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
       "expected_failure": true,
       "expected_error_hint": "pair has already been adjudicated",
-      "started_at_utc": "2026-12-10T14:59:36.008652+00:00",
-      "hash": "0x36cc38f52f6de11b6630b278f5c0157e4802a47874f313c5090bc479e309415b",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x36cc38f52f6de11b6630b278f5c0157e4802a47874f313c5090bc479e309415b",
-      "submitted_at_utc": "2026-12-10T14:59:42.958921+00:00",
+      "started_at_utc": "2026-12-10T17:44:24.040189+00:00",
+      "hash": "0xc9117c46b919963fa8bded006fee5e572cc6c46c75ea5acf9280b995f7113093",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc9117c46b919963fa8bded006fee5e572cc6c46c75ea5acf9280b995f7113093",
+      "submitted_at_utc": "2026-12-10T17:44:31.353863+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:59:50.468726+00:00",
+      "accepted_at_utc": "2026-12-10T17:44:33.858941+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -584,21 +821,45 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:00:19.806130+00:00"
+      "finalized_at_utc": "2026-12-10T17:45:07.720030+00:00"
     },
     {
-      "operation": "19_settle",
+      "operation": "27_settle",
       "method": "settle",
       "args": [],
-      "actor": "0x95929960a9A7aF50E92B97F67d5B2C28cdE43770",
+      "actor": "0x73eAadD294BbbC7080D7c71D615c9038994D92e1",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T15:00:19.810358+00:00",
-      "hash": "0xbb65ac48af2160bbaa1d754236d737b9175d8f1ab765b23eb252423b0a13c3bc",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xbb65ac48af2160bbaa1d754236d737b9175d8f1ab765b23eb252423b0a13c3bc",
-      "submitted_at_utc": "2026-12-10T15:00:26.741319+00:00",
+      "started_at_utc": "2026-12-10T17:45:07.725245+00:00",
+      "hash": "0x11a52445362dcd0737a4c4d053ac4843f0ac279b66e3f88ae592e58bc7259ea5",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x11a52445362dcd0737a4c4d053ac4843f0ac279b66e3f88ae592e58bc7259ea5",
+      "submitted_at_utc": "2026-12-10T17:45:16.456179+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T15:00:34.214206+00:00",
+      "accepted_at_utc": "2026-12-10T17:45:24.156091+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:45:53.219293+00:00"
+    },
+    {
+      "operation": "28_withdraw_p1",
+      "method": "withdraw",
+      "args": [],
+      "actor": "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:45:59.918571+00:00",
+      "hash": "0xb10130cf65752d22fc35a031946373f76a6544cc8bf3d1aa687b46769a2ed9b8",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xb10130cf65752d22fc35a031946373f76a6544cc8bf3d1aa687b46769a2ed9b8",
+      "submitted_at_utc": "2026-12-10T17:46:07.647979+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:46:15.471291+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -608,21 +869,21 @@
         "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:01:03.833000+00:00"
+      "finalized_at_utc": "2026-12-10T17:46:43.959882+00:00"
     },
     {
-      "operation": "20_withdraw_p1",
+      "operation": "29_withdraw_p2",
       "method": "withdraw",
       "args": [],
-      "actor": "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
+      "actor": "0x75ebfc45c9dBfF5aecaAe5df0079BD55b6902C25",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T15:01:09.654794+00:00",
-      "hash": "0xd50b2ae9f30f6dd24fd08b71ec0fb41e30e696cc22462db4372815772a6e51d8",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd50b2ae9f30f6dd24fd08b71ec0fb41e30e696cc22462db4372815772a6e51d8",
-      "submitted_at_utc": "2026-12-10T15:01:16.807700+00:00",
+      "started_at_utc": "2026-12-10T17:46:43.964750+00:00",
+      "hash": "0x0aea456064f7fed6ec4482a6fb446dffb7a39b07e416a94538a3a9d026c69278",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x0aea456064f7fed6ec4482a6fb446dffb7a39b07e416a94538a3a9d026c69278",
+      "submitted_at_utc": "2026-12-10T17:46:51.618001+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T15:01:24.324243+00:00",
+      "accepted_at_utc": "2026-12-10T17:46:59.307480+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -632,45 +893,21 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:01:52.831463+00:00"
+      "finalized_at_utc": "2026-12-10T17:47:28.545300+00:00"
     },
     {
-      "operation": "21_withdraw_p2",
+      "operation": "30_withdraw_p3",
       "method": "withdraw",
       "args": [],
-      "actor": "0x926AbBDACb5029F951D71a0044d98e82FC5d4F87",
+      "actor": "0xeca13C94ec52d44eD67f816F83506670D17e0fd1",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T15:01:52.835765+00:00",
-      "hash": "0x9de6374f02106f8e2479aad10eb9a95a78c850d23aacbc6ae4906528c1ce8d42",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x9de6374f02106f8e2479aad10eb9a95a78c850d23aacbc6ae4906528c1ce8d42",
-      "submitted_at_utc": "2026-12-10T15:02:02.037079+00:00",
+      "started_at_utc": "2026-12-10T17:47:28.550651+00:00",
+      "hash": "0x71b5742338eb30321a1d848a11cc0b0863d0ef014f50f82556c8d8e04f2154ee",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x71b5742338eb30321a1d848a11cc0b0863d0ef014f50f82556c8d8e04f2154ee",
+      "submitted_at_utc": "2026-12-10T17:47:36.198626+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T15:02:04.814413+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "IDLE": 2,
-        "AGREE": 3
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:02:40.099346+00:00"
-    },
-    {
-      "operation": "22_withdraw_p3",
-      "method": "withdraw",
-      "args": [],
-      "actor": "0x73fbD180d57E18661F2DD7667A7081127aea6455",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T15:02:40.103044+00:00",
-      "hash": "0x477b4bc7d3b3e9c2df325806f5f71901daa3b735e291dbe5ea99a74bf4bbab90",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x477b4bc7d3b3e9c2df325806f5f71901daa3b735e291dbe5ea99a74bf4bbab90",
-      "submitted_at_utc": "2026-12-10T15:02:47.163123+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T15:02:49.541205+00:00",
+      "accepted_at_utc": "2026-12-10T17:47:49.343438+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -680,21 +917,21 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:03:23.031767+00:00"
+      "finalized_at_utc": "2026-12-10T17:48:18.388501+00:00"
     },
     {
-      "operation": "23_withdraw_p4",
+      "operation": "31_withdraw_p4",
       "method": "withdraw",
       "args": [],
-      "actor": "0xb144B655669fd91Fd6CEB0e5962d1FA97Ee341A7",
+      "actor": "0x101F3bF91ED0591EbB3ff32899c90C59a4E07aA2",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T15:03:23.046189+00:00",
-      "hash": "0x2e1600b4580c8315c168b3b6a4e025484f1148539107fa905142ba73329795ab",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x2e1600b4580c8315c168b3b6a4e025484f1148539107fa905142ba73329795ab",
-      "submitted_at_utc": "2026-12-10T15:03:30.036428+00:00",
+      "started_at_utc": "2026-12-10T17:48:18.393672+00:00",
+      "hash": "0x56d8774d2ccec02652f87f101cfff903a1813933fb25abcdffdd2167926702ea",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x56d8774d2ccec02652f87f101cfff903a1813933fb25abcdffdd2167926702ea",
+      "submitted_at_utc": "2026-12-10T17:48:26.053711+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T15:03:37.693719+00:00",
+      "accepted_at_utc": "2026-12-10T17:48:33.947405+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -704,48 +941,73 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:04:06.006409+00:00"
+      "finalized_at_utc": "2026-12-10T17:49:07.913219+00:00"
     },
     {
-      "operation": "24_expected_fail_replay_withdraw_p1",
+      "operation": "32_withdraw_p5",
       "method": "withdraw",
       "args": [],
-      "actor": "0xE6aA0f613FFCf094c2373A88dE6Cf96d284Bf49F",
-      "expected_failure": true,
-      "expected_error_hint": "refund has already been withdrawn",
-      "started_at_utc": "2026-12-10T15:04:06.011210+00:00",
-      "hash": "0xc79baed0c5dfc4012c2a96f9b709ba32cad33053f08d333b9bf401224efdf4d7",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc79baed0c5dfc4012c2a96f9b709ba32cad33053f08d333b9bf401224efdf4d7",
-      "submitted_at_utc": "2026-12-10T15:04:13.499542+00:00",
+      "actor": "0xDe2CbEe84698Bf1AEC594D5Ed4ebd65E0271Cd78",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:49:07.919429+00:00",
+      "hash": "0x01b91c259d086bbc579b8905ae078ed2bc9f607802513459b9dcf3b5db618989",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x01b91c259d086bbc579b8905ae078ed2bc9f607802513459b9dcf3b5db618989",
+      "submitted_at_utc": "2026-12-10T17:49:15.308429+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T15:04:21.223922+00:00",
+      "accepted_at_utc": "2026-12-10T17:50:35.705188+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "ERROR",
+      "leader_execution": "SUCCESS",
       "votes": {
         "AGREE": 4,
         "IDLE": 1
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T15:04:51.293934+00:00"
+      "finalized_at_utc": "2026-12-10T17:51:10.269717+00:00"
+    },
+    {
+      "operation": "33_expected_fail_replay_withdraw_p1",
+      "method": "withdraw",
+      "args": [],
+      "actor": "0x5689Ea0DB3Db8ad5E24D75f552e00B7f31bb0Aac",
+      "expected_failure": true,
+      "expected_error_hint": "refund has already been withdrawn",
+      "started_at_utc": "2026-12-10T17:51:10.276010+00:00",
+      "hash": "0x1fef485145117131536c063f7b70278f5c9380e63945553d099043e46865e95d",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x1fef485145117131536c063f7b70278f5c9380e63945553d099043e46865e95d",
+      "submitted_at_utc": "2026-12-10T17:51:17.372441+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:51:19.758511+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:51:53.785571+00:00"
     }
   ],
   "readbacks": {
     "after_deploy": {
       "auction": {
+        "adjudicated_bidder_count": 0,
         "adjudicated_pair_count": 0,
-        "adjudication_deadline_iso": "2026-12-10T15:33:52Z",
-        "auction_id": "hall-2027-06-15-live",
+        "adjudication_deadline_iso": "2026-12-10T18:32:56Z",
+        "auction_id": "hall-2027-06-15-v2-live",
         "bidder_count": 0,
         "bidders": [],
-        "commit_deadline_iso": "2026-12-10T14:46:22Z",
-        "conflict_charter": "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE.",
+        "commit_deadline_iso": "2026-12-10T17:24:16Z",
+        "conflict_charter": "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference.",
         "max_bidders": 5,
         "max_source_bytes": 4000,
-        "owner": "0x8ccb90ce4f19b8ef90624b6b2b893ba7b2c00165",
+        "owner": "0x9d800f82b4368055458066982f0cfdcc22a67295",
         "resource_description": "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15).",
-        "reveal_deadline_iso": "2026-12-10T14:53:52Z",
+        "reveal_deadline_iso": "2026-12-10T17:32:56Z",
         "status": "OPEN"
       },
       "accounting": {
@@ -759,508 +1021,626 @@
     },
     "after_commits": {
       "auction": {
+        "adjudicated_bidder_count": 0,
         "adjudicated_pair_count": 0,
-        "adjudication_deadline_iso": "2026-12-10T15:33:52Z",
-        "auction_id": "hall-2027-06-15-live",
-        "bidder_count": 4,
+        "adjudication_deadline_iso": "2026-12-10T18:32:56Z",
+        "auction_id": "hall-2027-06-15-v2-live",
+        "bidder_count": 5,
         "bidders": [
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-          "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-          "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7"
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+          "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+          "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+          "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78"
         ],
-        "commit_deadline_iso": "2026-12-10T14:46:22Z",
-        "conflict_charter": "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE.",
+        "commit_deadline_iso": "2026-12-10T17:24:16Z",
+        "conflict_charter": "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference.",
         "max_bidders": 5,
         "max_source_bytes": 4000,
-        "owner": "0x8ccb90ce4f19b8ef90624b6b2b893ba7b2c00165",
+        "owner": "0x9d800f82b4368055458066982f0cfdcc22a67295",
         "resource_description": "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15).",
-        "reveal_deadline_iso": "2026-12-10T14:53:52Z",
+        "reveal_deadline_iso": "2026-12-10T17:32:56Z",
         "status": "OPEN"
       },
       "accounting": {
         "conserved": true,
-        "deposits_in": 290,
-        "held_for_refund_units": 290,
+        "deposits_in": 375,
+        "held_for_refund_units": 375,
         "refunded_units": 0,
         "synthetic_units_only": true,
         "vcg_revenue_units": 0
       }
     },
-    "after_reveals": {
-      "p1": {
-        "bid_units": 60,
-        "bidder": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-        "commitment_hash": "sha256:993654a8905a5242b1b863a26472c028965965ebc5e66ce9479a6baa1ee60c8b",
-        "deposit_units": 80,
-        "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
-        "refund_units": 0,
-        "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt",
-        "status": "REVEALED",
-        "vcg_price_units": 0,
-        "winner": false,
-        "withdrawn": false
-      },
-      "p2": {
-        "bid_units": 50,
-        "bidder": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-        "commitment_hash": "sha256:b1c236800bb36a0e398bda1fdb1781f7e5341d42d2de8feda35ada6e8c879cdd",
-        "deposit_units": 50,
-        "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-        "refund_units": 0,
-        "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt",
-        "status": "REVEALED",
-        "vcg_price_units": 0,
-        "winner": false,
-        "withdrawn": false
-      },
-      "p3": {
-        "bid_units": 90,
-        "bidder": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-        "commitment_hash": "sha256:dc56a3bd395ee8565ed39af8e1244cd1ad47f3350e848333bafc7cc555ed99f4",
-        "deposit_units": 90,
-        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "refund_units": 0,
-        "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt",
-        "status": "REVEALED",
-        "vcg_price_units": 0,
-        "winner": false,
-        "withdrawn": false
-      },
-      "p4": {
-        "bid_units": 70,
-        "bidder": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-        "commitment_hash": "sha256:0042602e01e618f7868722b4982efa488aef8b0df45329c385fc46fe8f5e5754",
-        "deposit_units": 70,
-        "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "refund_units": 0,
-        "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt",
-        "status": "REVEALED",
-        "vcg_price_units": 0,
-        "winner": false,
-        "withdrawn": false
-      }
-    },
-    "pair_p1_p2": {
-      "bidder_a": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-      "bidder_b": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-      "conflict_edge": false,
-      "pair_key": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87|0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+    "bidder_p1": {
+      "bidder": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+      "eligibility": "ELIGIBLE",
+      "eligible": true,
       "reason_code": "JUDGED",
-      "snapshot_digest": "sha256:8e5e17572062a672f9a07e397f7584fd199e26c89b857ca83e640940e1709506",
-      "source_a": {
-        "available": true,
-        "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-        "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-        "raw_bytes": 466,
-        "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt"
-      },
-      "source_b": {
+      "snapshot_digest": "sha256:52a6b3a251ac63cec3c51ceb1c23a412760e0264c7e2292ea18dfd69493c1e1b",
+      "source": {
         "available": true,
         "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "raw_bytes": 479,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+      }
+    },
+    "bidder_p2": {
+      "bidder": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+      "eligibility": "ELIGIBLE",
+      "eligible": true,
+      "reason_code": "JUDGED",
+      "snapshot_digest": "sha256:4157e7b9b9e6a2b4e81083b39cac3d85e31311b4a3db5b0211a338c5289011b4",
+      "source": {
+        "available": true,
+        "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+        "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+        "raw_bytes": 466,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
+      }
+    },
+    "bidder_p3": {
+      "bidder": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+      "eligibility": "ELIGIBLE",
+      "eligible": true,
+      "reason_code": "JUDGED",
+      "snapshot_digest": "sha256:7e1c5f333cdd4884b61d6381803e696557dc83688fc1a6d4f0e3a56548a10964",
+      "source": {
+        "available": true,
+        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "raw_bytes": 545,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
+      }
+    },
+    "bidder_p4": {
+      "bidder": "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+      "eligibility": "INELIGIBLE",
+      "eligible": false,
+      "reason_code": "SOURCE_INVALID",
+      "snapshot_digest": "sha256:2f8f332907ad7a39759fda511d5227b6294c3738746b928805cce9566b473d57",
+      "source": {
+        "available": false,
+        "expected_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
+        "raw_bytes": 384,
+        "status": "DIGEST_MISMATCH",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p4_ambiguous_tbd.txt"
+      }
+    },
+    "bidder_p5": {
+      "bidder": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+      "eligibility": "ELIGIBLE",
+      "eligible": true,
+      "reason_code": "JUDGED",
+      "snapshot_digest": "sha256:f47ffdc68de812e77466f81fa9d7b2b9d33c5e8b83410973ea38c6f31b0229ed",
+      "source": {
+        "available": true,
+        "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "raw_bytes": 686,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
+      }
+    },
+    "pair_p1_p2": {
+      "bidder_a": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+      "bidder_b": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+      "conflict_edge": false,
+      "pair_key": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac|0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+      "reason_code": "JUDGED",
+      "snapshot_digest": "sha256:287fd7dc00b600988aa2d55e83447635a9eeef125eaa045cd0b320e2f74fa9b2",
+      "source_a": {
+        "available": true,
+        "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+        "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+        "raw_bytes": 479,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+      },
+      "source_b": {
+        "available": true,
+        "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+        "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+        "raw_bytes": 466,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
       },
       "verdict": "COMPATIBLE"
     },
     "pair_p1_p3": {
-      "bidder_a": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-      "bidder_b": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+      "bidder_a": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+      "bidder_b": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
       "conflict_edge": true,
-      "pair_key": "0x73fbd180d57e18661f2dd7667a7081127aea6455|0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+      "pair_key": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac|0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
       "reason_code": "JUDGED",
-      "snapshot_digest": "sha256:42c3adf6780ab3c43caa0d0e85dd79bc07ed77e704204a365dbe03a9a8615068",
+      "snapshot_digest": "sha256:713406d9a1e2e4c8bd756ab3f2a2052cbfddf153a2881461125c9ec7ba0b038e",
       "source_a": {
-        "available": true,
-        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "raw_bytes": 545,
-        "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt"
-      },
-      "source_b": {
         "available": true,
         "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "raw_bytes": 479,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+      },
+      "source_b": {
+        "available": true,
+        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "raw_bytes": 545,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
       },
       "verdict": "MUTUALLY_EXCLUSIVE"
     },
     "pair_p2_p3": {
-      "bidder_a": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-      "bidder_b": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
+      "bidder_a": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+      "bidder_b": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
       "conflict_edge": true,
-      "pair_key": "0x73fbd180d57e18661f2dd7667a7081127aea6455|0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
+      "pair_key": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25|0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
       "reason_code": "JUDGED",
-      "snapshot_digest": "sha256:d45c84017672c9f6b1c3e3717f01da16abcd2c41b79df6925e0e58ace985592f",
+      "snapshot_digest": "sha256:2d8cb10e50dce359986834143c3f06c6f17dc5edba9558247976f1c0a0e4514b",
       "source_a": {
-        "available": true,
-        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "raw_bytes": 545,
-        "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt"
-      },
-      "source_b": {
         "available": true,
         "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
         "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
         "raw_bytes": 466,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
+      },
+      "source_b": {
+        "available": true,
+        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "raw_bytes": 545,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
       },
       "verdict": "MUTUALLY_EXCLUSIVE"
     },
-    "pair_p1_p4": {
-      "bidder_a": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-      "bidder_b": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+    "pair_p3_p5": {
+      "bidder_a": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+      "bidder_b": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
       "conflict_edge": true,
-      "pair_key": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7|0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+      "pair_key": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78|0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
       "reason_code": "JUDGED",
-      "snapshot_digest": "sha256:9de87d00ce2bb2f62419f7a176ee975ef2e5ed01d0cf47bcaf90651adf1b1c11",
+      "snapshot_digest": "sha256:a114e1bb8919a87bccb7003549610a5606bbd4d964e723b064cc90769edf4231",
       "source_a": {
         "available": true,
-        "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "raw_bytes": 384,
+        "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "raw_bytes": 686,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
       },
       "source_b": {
+        "available": true,
+        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+        "raw_bytes": 545,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
+      },
+      "verdict": "MUTUALLY_EXCLUSIVE"
+    },
+    "pair_p1_p5": {
+      "bidder_a": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+      "bidder_b": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+      "conflict_edge": true,
+      "pair_key": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac|0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+      "reason_code": "JUDGED",
+      "snapshot_digest": "sha256:e0ec106afc99d4ba1709bca316ed999e0f28eb1a47e51c049b8cae9839f65089",
+      "source_a": {
         "available": true,
         "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
         "raw_bytes": 479,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+      },
+      "source_b": {
+        "available": true,
+        "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "raw_bytes": 686,
+        "status": "VERIFIED",
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
       },
       "verdict": "UNCLEAR"
     },
-    "pair_p2_p4": {
-      "bidder_a": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-      "bidder_b": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
+    "pair_p2_p5": {
+      "bidder_a": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+      "bidder_b": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
       "conflict_edge": true,
-      "pair_key": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87|0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
+      "pair_key": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25|0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
       "reason_code": "JUDGED",
-      "snapshot_digest": "sha256:2322925af77fa0aa6d8a180257729f0fbabcf82313958295e5ee59f4c9a14f55",
+      "snapshot_digest": "sha256:73164a4bb0a5538f09fa24b26df5ded776ab8c8df68270313ad6b5f777ffe7cd",
       "source_a": {
         "available": true,
         "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
         "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
         "raw_bytes": 466,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
       },
       "source_b": {
         "available": true,
-        "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "raw_bytes": 384,
+        "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+        "raw_bytes": 686,
         "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt"
-      },
-      "verdict": "UNCLEAR"
-    },
-    "pair_p3_p4": {
-      "bidder_a": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-      "bidder_b": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-      "conflict_edge": true,
-      "pair_key": "0x73fbd180d57e18661f2dd7667a7081127aea6455|0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-      "reason_code": "JUDGED",
-      "snapshot_digest": "sha256:a4b10836740f54ebfff613cb960175ac2c2b7b8a889b0f98974812d05e4d5af8",
-      "source_a": {
-        "available": true,
-        "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-        "raw_bytes": 545,
-        "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt"
-      },
-      "source_b": {
-        "available": true,
-        "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-        "raw_bytes": 384,
-        "status": "VERIFIED",
-        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt"
+        "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
       },
       "verdict": "UNCLEAR"
     },
     "after_settle": {
       "auction": {
+        "adjudicated_bidder_count": 5,
         "adjudicated_pair_count": 6,
-        "adjudication_deadline_iso": "2026-12-10T15:33:52Z",
-        "auction_id": "hall-2027-06-15-live",
-        "bidder_count": 4,
+        "adjudication_deadline_iso": "2026-12-10T18:32:56Z",
+        "auction_id": "hall-2027-06-15-v2-live",
+        "bidder_count": 5,
         "bidders": [
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-          "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-          "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7"
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+          "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+          "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+          "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78"
         ],
-        "commit_deadline_iso": "2026-12-10T14:46:22Z",
-        "conflict_charter": "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE.",
+        "commit_deadline_iso": "2026-12-10T17:24:16Z",
+        "conflict_charter": "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference.",
         "max_bidders": 5,
         "max_source_bytes": 4000,
-        "owner": "0x8ccb90ce4f19b8ef90624b6b2b893ba7b2c00165",
+        "owner": "0x9d800f82b4368055458066982f0cfdcc22a67295",
         "resource_description": "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15).",
-        "reveal_deadline_iso": "2026-12-10T14:53:52Z",
+        "reveal_deadline_iso": "2026-12-10T17:32:56Z",
         "status": "SETTLED"
       },
       "conflict_graph": {
-        "auction_id": "hall-2027-06-15-live",
+        "auction_id": "hall-2027-06-15-v2-live",
+        "bidder_assessment_count": 5,
+        "bidder_assessments": [
+          {
+            "bidder": "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+            "eligibility": "INELIGIBLE",
+            "eligible": false,
+            "reason_code": "SOURCE_INVALID",
+            "snapshot_digest": "sha256:2f8f332907ad7a39759fda511d5227b6294c3738746b928805cce9566b473d57",
+            "source": {
+              "available": false,
+              "expected_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
+              "raw_bytes": 384,
+              "status": "DIGEST_MISMATCH",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p4_ambiguous_tbd.txt"
+            }
+          },
+          {
+            "bidder": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+            "eligibility": "ELIGIBLE",
+            "eligible": true,
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:52a6b3a251ac63cec3c51ceb1c23a412760e0264c7e2292ea18dfd69493c1e1b",
+            "source": {
+              "available": true,
+              "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+              "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+              "raw_bytes": 479,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+            }
+          },
+          {
+            "bidder": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+            "eligibility": "ELIGIBLE",
+            "eligible": true,
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:4157e7b9b9e6a2b4e81083b39cac3d85e31311b4a3db5b0211a338c5289011b4",
+            "source": {
+              "available": true,
+              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "raw_bytes": 466,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
+            }
+          },
+          {
+            "bidder": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+            "eligibility": "ELIGIBLE",
+            "eligible": true,
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:f47ffdc68de812e77466f81fa9d7b2b9d33c5e8b83410973ea38c6f31b0229ed",
+            "source": {
+              "available": true,
+              "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "raw_bytes": 686,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
+            }
+          },
+          {
+            "bidder": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "eligibility": "ELIGIBLE",
+            "eligible": true,
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:7e1c5f333cdd4884b61d6381803e696557dc83688fc1a6d4f0e3a56548a10964",
+            "source": {
+              "available": true,
+              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "raw_bytes": 545,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
+            }
+          }
+        ],
         "pair_count": 6,
         "pairs": [
           {
-            "bidder_a": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-            "bidder_b": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-            "conflict_edge": true,
-            "pair_key": "0x73fbd180d57e18661f2dd7667a7081127aea6455|0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-            "reason_code": "JUDGED",
-            "snapshot_digest": "sha256:d45c84017672c9f6b1c3e3717f01da16abcd2c41b79df6925e0e58ace985592f",
-            "source_a": {
-              "available": true,
-              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-              "raw_bytes": 545,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt"
-            },
-            "source_b": {
-              "available": true,
-              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-              "raw_bytes": 466,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt"
-            },
-            "verdict": "MUTUALLY_EXCLUSIVE"
-          },
-          {
-            "bidder_a": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-            "bidder_b": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-            "conflict_edge": true,
-            "pair_key": "0x73fbd180d57e18661f2dd7667a7081127aea6455|0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-            "reason_code": "JUDGED",
-            "snapshot_digest": "sha256:a4b10836740f54ebfff613cb960175ac2c2b7b8a889b0f98974812d05e4d5af8",
-            "source_a": {
-              "available": true,
-              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-              "raw_bytes": 545,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt"
-            },
-            "source_b": {
-              "available": true,
-              "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-              "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-              "raw_bytes": 384,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt"
-            },
-            "verdict": "UNCLEAR"
-          },
-          {
-            "bidder_a": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-            "bidder_b": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-            "conflict_edge": true,
-            "pair_key": "0x73fbd180d57e18661f2dd7667a7081127aea6455|0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-            "reason_code": "JUDGED",
-            "snapshot_digest": "sha256:42c3adf6780ab3c43caa0d0e85dd79bc07ed77e704204a365dbe03a9a8615068",
-            "source_a": {
-              "available": true,
-              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
-              "raw_bytes": 545,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt"
-            },
-            "source_b": {
-              "available": true,
-              "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
-              "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
-              "raw_bytes": 479,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt"
-            },
-            "verdict": "MUTUALLY_EXCLUSIVE"
-          },
-          {
-            "bidder_a": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-            "bidder_b": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-            "conflict_edge": true,
-            "pair_key": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87|0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-            "reason_code": "JUDGED",
-            "snapshot_digest": "sha256:2322925af77fa0aa6d8a180257729f0fbabcf82313958295e5ee59f4c9a14f55",
-            "source_a": {
-              "available": true,
-              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-              "raw_bytes": 466,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt"
-            },
-            "source_b": {
-              "available": true,
-              "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-              "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-              "raw_bytes": 384,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt"
-            },
-            "verdict": "UNCLEAR"
-          },
-          {
-            "bidder_a": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-            "bidder_b": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+            "bidder_a": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+            "bidder_b": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
             "conflict_edge": false,
-            "pair_key": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87|0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+            "pair_key": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac|0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
             "reason_code": "JUDGED",
-            "snapshot_digest": "sha256:8e5e17572062a672f9a07e397f7584fd199e26c89b857ca83e640940e1709506",
+            "snapshot_digest": "sha256:287fd7dc00b600988aa2d55e83447635a9eeef125eaa045cd0b320e2f74fa9b2",
             "source_a": {
-              "available": true,
-              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
-              "raw_bytes": 466,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt"
-            },
-            "source_b": {
               "available": true,
               "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
               "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
               "raw_bytes": 479,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+            },
+            "source_b": {
+              "available": true,
+              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "raw_bytes": 466,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
             },
             "verdict": "COMPATIBLE"
           },
           {
-            "bidder_a": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-            "bidder_b": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+            "bidder_a": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+            "bidder_b": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
             "conflict_edge": true,
-            "pair_key": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7|0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
+            "pair_key": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac|0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
             "reason_code": "JUDGED",
-            "snapshot_digest": "sha256:9de87d00ce2bb2f62419f7a176ee975ef2e5ed01d0cf47bcaf90651adf1b1c11",
+            "snapshot_digest": "sha256:e0ec106afc99d4ba1709bca316ed999e0f28eb1a47e51c049b8cae9839f65089",
             "source_a": {
-              "available": true,
-              "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-              "fetched_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-              "raw_bytes": 384,
-              "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt"
-            },
-            "source_b": {
               "available": true,
               "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
               "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
               "raw_bytes": 479,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+            },
+            "source_b": {
+              "available": true,
+              "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "raw_bytes": 686,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
             },
             "verdict": "UNCLEAR"
+          },
+          {
+            "bidder_a": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+            "bidder_b": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "conflict_edge": true,
+            "pair_key": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac|0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:713406d9a1e2e4c8bd756ab3f2a2052cbfddf153a2881461125c9ec7ba0b038e",
+            "source_a": {
+              "available": true,
+              "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+              "fetched_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
+              "raw_bytes": 479,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt"
+            },
+            "source_b": {
+              "available": true,
+              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "raw_bytes": 545,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
+            },
+            "verdict": "MUTUALLY_EXCLUSIVE"
+          },
+          {
+            "bidder_a": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+            "bidder_b": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+            "conflict_edge": true,
+            "pair_key": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25|0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:73164a4bb0a5538f09fa24b26df5ded776ab8c8df68270313ad6b5f777ffe7cd",
+            "source_a": {
+              "available": true,
+              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "raw_bytes": 466,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
+            },
+            "source_b": {
+              "available": true,
+              "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "raw_bytes": 686,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
+            },
+            "verdict": "UNCLEAR"
+          },
+          {
+            "bidder_a": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+            "bidder_b": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "conflict_edge": true,
+            "pair_key": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25|0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:2d8cb10e50dce359986834143c3f06c6f17dc5edba9558247976f1c0a0e4514b",
+            "source_a": {
+              "available": true,
+              "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "fetched_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
+              "raw_bytes": 466,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt"
+            },
+            "source_b": {
+              "available": true,
+              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "raw_bytes": 545,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
+            },
+            "verdict": "MUTUALLY_EXCLUSIVE"
+          },
+          {
+            "bidder_a": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+            "bidder_b": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "conflict_edge": true,
+            "pair_key": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78|0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+            "reason_code": "JUDGED",
+            "snapshot_digest": "sha256:a114e1bb8919a87bccb7003549610a5606bbd4d964e723b064cc90769edf4231",
+            "source_a": {
+              "available": true,
+              "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "fetched_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+              "raw_bytes": 686,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt"
+            },
+            "source_b": {
+              "available": true,
+              "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "fetched_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
+              "raw_bytes": 545,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt"
+            },
+            "verdict": "MUTUALLY_EXCLUSIVE"
           }
         ],
         "status": "SETTLED"
       },
       "settlement": {
-        "auction_id": "hall-2027-06-15-live",
+        "auction_id": "hall-2027-06-15-v2-live",
         "compatible_pairs": [
           [
-            "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-            "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f"
+            "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+            "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25"
           ]
         ],
         "conflict_edges": [
           {
             "pair": [
-              "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-              "0x926abbdacb5029f951d71a0044d98e82fc5d4f87"
+              "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+              "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78"
+            ],
+            "verdict": "UNCLEAR"
+          },
+          {
+            "pair": [
+              "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+              "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
             ],
             "verdict": "MUTUALLY_EXCLUSIVE"
           },
           {
             "pair": [
-              "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-              "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7"
+              "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+              "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78"
             ],
             "verdict": "UNCLEAR"
           },
           {
             "pair": [
-              "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-              "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f"
+              "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+              "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
             ],
             "verdict": "MUTUALLY_EXCLUSIVE"
           },
           {
             "pair": [
-              "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-              "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7"
+              "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+              "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
             ],
-            "verdict": "UNCLEAR"
-          },
-          {
-            "pair": [
-              "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-              "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f"
-            ],
-            "verdict": "UNCLEAR"
+            "verdict": "MUTUALLY_EXCLUSIVE"
           }
         ],
         "counterfactuals": {
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87": {
-            "others_in_winning_weight": 60,
-            "vcg_price_units": 30,
-            "without_winner_subset": [
-              "0x73fbd180d57e18661f2dd7667a7081127aea6455"
-            ],
-            "without_winner_weight": 90
-          },
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f": {
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac": {
             "others_in_winning_weight": 50,
             "vcg_price_units": 40,
             "without_winner_subset": [
-              "0x73fbd180d57e18661f2dd7667a7081127aea6455"
+              "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
+            ],
+            "without_winner_weight": 90
+          },
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25": {
+            "others_in_winning_weight": 60,
+            "vcg_price_units": 30,
+            "without_winner_subset": [
+              "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
             ],
             "without_winner_weight": 90
           }
         },
+        "eligible_bidders": [
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+          "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+          "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
+        ],
+        "ineligible_bidders": [
+          {
+            "bidder": "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+            "eligibility": "INELIGIBLE",
+            "reason_code": "SOURCE_INVALID"
+          }
+        ],
         "outcome": "SETTLED",
         "refunds": {
-          "0x73fbd180d57e18661f2dd7667a7081127aea6455": 90,
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87": 20,
-          "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7": 70,
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f": 40
+          "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2": 120,
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac": 40,
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25": 20,
+          "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78": 35,
+          "0xeca13c94ec52d44ed67f816f83506670d17e0fd1": 90
         },
         "revealed_bidders": [
-          "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-          "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f"
+          "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+          "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+          "0xeca13c94ec52d44ed67f816f83506670d17e0fd1"
         ],
-        "total_refund_entitlements": 220,
+        "total_refund_entitlements": 305,
         "total_winning_weight": 110,
         "vcg_prices": {
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87": 30,
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f": 40
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac": 40,
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25": 30
         },
         "vcg_revenue_units": 70,
         "winners": [
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f"
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25"
         ]
       },
       "accounting": {
         "conserved": true,
-        "deposits_in": 290,
-        "held_for_refund_units": 220,
+        "deposits_in": 375,
+        "held_for_refund_units": 305,
         "refunded_units": 0,
         "synthetic_units_only": true,
         "vcg_revenue_units": 70
@@ -1268,42 +1648,45 @@
     },
     "final": {
       "auction": {
+        "adjudicated_bidder_count": 5,
         "adjudicated_pair_count": 6,
-        "adjudication_deadline_iso": "2026-12-10T15:33:52Z",
-        "auction_id": "hall-2027-06-15-live",
-        "bidder_count": 4,
+        "adjudication_deadline_iso": "2026-12-10T18:32:56Z",
+        "auction_id": "hall-2027-06-15-v2-live",
+        "bidder_count": 5,
         "bidders": [
-          "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-          "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-          "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-          "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7"
+          "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+          "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+          "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+          "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78"
         ],
-        "commit_deadline_iso": "2026-12-10T14:46:22Z",
-        "conflict_charter": "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE.",
+        "commit_deadline_iso": "2026-12-10T17:24:16Z",
+        "conflict_charter": "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference.",
         "max_bidders": 5,
         "max_source_bytes": 4000,
-        "owner": "0x8ccb90ce4f19b8ef90624b6b2b893ba7b2c00165",
+        "owner": "0x9d800f82b4368055458066982f0cfdcc22a67295",
         "resource_description": "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15).",
-        "reveal_deadline_iso": "2026-12-10T14:53:52Z",
+        "reveal_deadline_iso": "2026-12-10T17:32:56Z",
         "status": "SETTLED"
       },
       "accounting": {
         "conserved": true,
-        "deposits_in": 290,
+        "deposits_in": 375,
         "held_for_refund_units": 0,
-        "refunded_units": 220,
+        "refunded_units": 305,
         "synthetic_units_only": true,
         "vcg_revenue_units": 70
       },
       "bids": {
         "p1": {
           "bid_units": 60,
-          "bidder": "0xe6aa0f613ffcf094c2373a88de6cf96d284bf49f",
-          "commitment_hash": "sha256:993654a8905a5242b1b863a26472c028965965ebc5e66ce9479a6baa1ee60c8b",
+          "bidder": "0x5689ea0db3db8ad5e24d75f552e00b7f31bb0aac",
+          "commitment_hash": "sha256:d54832c1ed059e3cd4d18494ddaaec3660450afceec974b1ed6026d89ca756b6",
           "deposit_units": 80,
+          "eligible": true,
           "expected_sha256": "sha256:bc4847e97f713f548e596bc3ebdc152ddfcb112987923285192ce469ed5f90f8",
           "refund_units": 40,
-          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p1_morning_recital.txt",
+          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p1_morning_recital.txt",
           "status": "REVEALED",
           "vcg_price_units": 40,
           "winner": true,
@@ -1311,12 +1694,13 @@
         },
         "p2": {
           "bid_units": 50,
-          "bidder": "0x926abbdacb5029f951d71a0044d98e82fc5d4f87",
-          "commitment_hash": "sha256:b1c236800bb36a0e398bda1fdb1781f7e5341d42d2de8feda35ada6e8c879cdd",
+          "bidder": "0x75ebfc45c9dbff5aecaae5df0079bd55b6902c25",
+          "commitment_hash": "sha256:0af055a1dfde8f0c6eabf9a73d501be92442b24b172397888bdfe56acaa76c5e",
           "deposit_units": 50,
+          "eligible": true,
           "expected_sha256": "sha256:c975c1bea7cbe4f1faa385947be35a2580969972890da7837856c20862b6267f",
           "refund_units": 20,
-          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p2_afternoon_workshop.txt",
+          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p2_afternoon_workshop.txt",
           "status": "REVEALED",
           "vcg_price_units": 30,
           "winner": true,
@@ -1324,25 +1708,41 @@
         },
         "p3": {
           "bid_units": 90,
-          "bidder": "0x73fbd180d57e18661f2dd7667a7081127aea6455",
-          "commitment_hash": "sha256:dc56a3bd395ee8565ed39af8e1244cd1ad47f3350e848333bafc7cc555ed99f4",
+          "bidder": "0xeca13c94ec52d44ed67f816f83506670d17e0fd1",
+          "commitment_hash": "sha256:6edc8d1cd311c971f15687974d4b24c896ce4659fb049a291dbe809c4e9a520c",
           "deposit_units": 90,
+          "eligible": true,
           "expected_sha256": "sha256:b6d3b9dced777e005ea3f6a7d97d82b48d50a3d47e11fae288e4bf3f5c7c49fb",
           "refund_units": 90,
-          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p3_fullday_rigging.txt",
+          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p3_fullday_rigging.txt",
           "status": "REVEALED",
           "vcg_price_units": 0,
           "winner": false,
           "withdrawn": true
         },
         "p4": {
-          "bid_units": 70,
-          "bidder": "0xb144b655669fd91fd6ceb0e5962d1fa97ee341a7",
-          "commitment_hash": "sha256:0042602e01e618f7868722b4982efa488aef8b0df45329c385fc46fe8f5e5754",
-          "deposit_units": 70,
-          "expected_sha256": "sha256:f1761bfcca6a7cff8340e69b4b824d35788761e734a921092b4da84dd3062911",
-          "refund_units": 70,
-          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/2b1e977e2d81fb2c9d6245295006c26877e3ed0b/fixtures/p4_ambiguous_tbd.txt",
+          "bid_units": 120,
+          "bidder": "0x101f3bf91ed0591ebb3ff32899c90c59a4e07aa2",
+          "commitment_hash": "sha256:2553084446936bae67ac5f83a5d1766398dc8071a0d56c2bd76080fb237709f8",
+          "deposit_units": 120,
+          "eligible": false,
+          "expected_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "refund_units": 120,
+          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p4_ambiguous_tbd.txt",
+          "status": "REVEALED",
+          "vcg_price_units": 0,
+          "winner": false,
+          "withdrawn": true
+        },
+        "p5": {
+          "bid_units": 35,
+          "bidder": "0xde2cbee84698bf1aec594d5ed4ebd65e0271cd78",
+          "commitment_hash": "sha256:da0a36361f22120150a39b7eac9979b873b6503d0c4c6a8b200261e603eb5b79",
+          "deposit_units": 35,
+          "eligible": true,
+          "expected_sha256": "sha256:0712a538e1b698b1c9b33b3536317126258fb2a1e1519b9cb0f6ed6a7d78dfdf",
+          "refund_units": 35,
+          "spec_url": "https://raw.githubusercontent.com/JWattjr/semantic-conflict-vcg/4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78/fixtures/p5_midday_hvac_test.txt",
           "status": "REVEALED",
           "vcg_price_units": 0,
           "winner": false,
@@ -1351,5 +1751,5 @@
       }
     }
   },
-  "completed_at_utc": "2026-12-10T15:05:00.241619+00:00"
+  "completed_at_utc": "2026-12-10T17:52:05.506519+00:00"
 }

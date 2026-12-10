@@ -1,8 +1,11 @@
-"""Deploy and execute the full live StudioNet demonstration for SemanticConflictVCG.
+"""Deploy and execute the v2 live StudioNet demonstration for SemanticConflictVCG.
+
+Covers 5 sealed bidders (P1=60, P2=50, P3=90, P4=120 invalid evidence, P5=35 eligible with
+pairwise UNCLEAR against P1/P2), bidder-level eligibility, blind pairwise graph, exact MWIS
+weight 110 and VCG prices 40/30, P4 exclusion from MWIS & counterfactuals, pull withdrawals,
+and finalized expected failures.
 
 Signers and commit salts stay encrypted in Windows DPAPI outside the repository.
-Records acceptance, finality, leader execution, consensus votes, expected failures,
-and finalized state readbacks into deployments/studionet-release.json.
 """
 
 from __future__ import annotations
@@ -25,7 +28,7 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT.parent / "semantic-conflict-vcg-live-run"
+WORK = ROOT.parent / "semantic-conflict-vcg-live-run" / "v2"
 SECRET_FILE = WORK / "signers.dpapi"
 STATE_FILE = WORK / "release.json"
 MANIFEST_OUT = ROOT / "deployments" / "studionet-release.json"
@@ -35,15 +38,16 @@ FIXTURES_DIR = ROOT / "fixtures"
 RPC = "https://studio.genlayer.com/api"
 EXPLORER = "https://explorer-studio.genlayer.com"
 RUNNER = "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6"
-PINNED_FIXTURE_COMMIT = "2b1e977e2d81fb2c9d6245295006c26877e3ed0b"
+PINNED_SOURCE_COMMIT = "4eaeb1f4a8ff69d2ec90eac9e344d9e6dc7dad78"
 REPO_SLUG = "JWattjr/semantic-conflict-vcg"
 
 RESOURCE_DESCRIPTION = "Civic Commons Main Hall (single enclosed indoor auditorium, booking day 2027-06-15)."
 CONFLICT_CHARTER = (
-    "Priority rule: First check whether both proposals clearly specify explicit operating hours and spatial requirements. "
-    "If either proposal leaves timing, footprint, or hall closure TBD/unspecified, return UNCLEAR. "
-    "Otherwise return COMPATIBLE only if both activities can safely coexist on the same day without overlapping occupancy, "
-    "physical interference, or exclusive lockout; otherwise return MUTUALLY_EXCLUSIVE."
+    "Rule 1 (Standalone Eligibility): A single proposal is ELIGIBLE if it states explicit numeric UTC start and end hours, "
+    "a clear spatial footprint, and a complete standalone activity description (not TBD/unspecified); otherwise return INELIGIBLE (or UNCLEAR). "
+    "Rule 2 (Pairwise Coexistence): Return MUTUALLY_EXCLUSIVE if stated hours overlap or one imposes an exclusive lockout during the other's hours. "
+    "Return UNCLEAR if stated hours are disjoint yet one text states cross-event interference depends on an unstated external facility parameter (e.g., HVAC rate). "
+    "Return COMPATIBLE only when schedules are disjoint and neither text indicates unverified cross-event interference."
 )
 
 SESSION = requests.Session()
@@ -70,7 +74,7 @@ def dpapi(payload: bytes, decrypt: bool = False) -> bytes:
         )
     else:
         ok = ctypes.windll.crypt32.CryptProtectData(
-            ctypes.byref(src), "semantic-conflict-vcg-live", None, None, None, 0, ctypes.byref(out)
+            ctypes.byref(src), "semantic-conflict-vcg-v2-live", None, None, None, 0, ctypes.byref(out)
         )
     if not ok:
         raise RuntimeError("Windows DPAPI operation failed")
@@ -84,9 +88,9 @@ def load_or_create_secrets() -> dict:
     WORK.mkdir(parents=True, exist_ok=True)
     if SECRET_FILE.exists():
         return json.loads(dpapi(SECRET_FILE.read_bytes(), decrypt=True))
-    roles = ("owner", "p1", "p2", "p3", "p4", "outsider")
+    roles = ("owner", "p1", "p2", "p3", "p4", "p5", "outsider")
     keys = {role: Account.create().key.hex() for role in roles}
-    salts = {role: secrets.token_hex(24) for role in ("p1", "p2", "p3", "p4")}
+    salts = {role: secrets.token_hex(24) for role in ("p1", "p2", "p3", "p4", "p5")}
     data = {"keys": keys, "salts": salts}
     SECRET_FILE.write_bytes(dpapi(json.dumps(data).encode("utf-8"), decrypt=False))
     return data
@@ -219,7 +223,7 @@ def send_and_record(
         row = existing
 
     tx_hash = row["hash"]
-    print(f"[VCG] {label} -> {tx_hash} (waiting for decided & finalized)...", flush=True)
+    print(f"[VCG-v2] {label} -> {tx_hash} ...", flush=True)
     client.wait_for_transaction_receipt(
         transaction_hash=tx_hash, wait_until="decided", interval=4000, retries=180, full_transaction=True
     )
@@ -265,7 +269,7 @@ def send_and_record(
     save_state(record)
 
     print(
-        f"[VCG] {label} DONE: finality={fin_state} consensus={row['consensus_result']} "
+        f"[VCG-v2] {label} DONE: finality={fin_state} consensus={row['consensus_result']} "
         f"leader={leader_exec} votes={row['votes']}",
         flush=True,
     )
@@ -286,18 +290,27 @@ def wait_until_chain_time(target_ts: int, label: str) -> None:
         if now > target_ts:
             return
         rem = target_ts - now + 2
-        print(f"[VCG] Waiting {rem}s for {label} ({iso(target_ts)})...", flush=True)
+        print(f"[VCG-v2] Waiting {rem}s for {label} ({iso(target_ts)})...", flush=True)
         time.sleep(min(15, max(2, rem)))
 
 
 def main() -> None:
+    # Step 1: Confirm StudioNet chain ID 61999
+    chain_id_int = int(rpc("eth_chainId", []), 16)
+    assert chain_id_int == 61999, f"Expected StudioNet 61999, got {chain_id_int}"
+
     source_bytes = CONTRACT_PATH.read_bytes()
     local_sha = hashlib.sha256(source_bytes).hexdigest()
-    git_commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     git_blob = subprocess.check_output(
-        ["git", "-C", str(ROOT), "rev-parse", f"{PINNED_FIXTURE_COMMIT}:contracts/semantic_conflict_vcg.py"],
+        ["git", "-C", str(ROOT), "rev-parse", f"{PINNED_SOURCE_COMMIT}:contracts/semantic_conflict_vcg.py"],
         text=True,
     ).strip()
+
+    # Verify pinned GitHub raw source matches local byte-for-byte
+    raw_gh_url = f"https://raw.githubusercontent.com/{REPO_SLUG}/{PINNED_SOURCE_COMMIT}/contracts/semantic_conflict_vcg.py"
+    gh_resp = SESSION.get(raw_gh_url, timeout=20)
+    gh_resp.raise_for_status()
+    assert hashlib.sha256(gh_resp.content).hexdigest() == local_sha, "GitHub raw source != local source"
 
     sec = load_or_create_secrets()
     accounts = {role: Account.from_key(k) for role, k in sec["keys"].items()}
@@ -309,18 +322,20 @@ def main() -> None:
         record = json.loads(STATE_FILE.read_text(encoding="utf-8"))
     else:
         now = chain_time()
-        commit_dl = now + 400
-        reveal_dl = commit_dl + 450
-        adj_dl = reveal_dl + 2400
+        commit_dl = now + 480
+        reveal_dl = commit_dl + 520
+        adj_dl = reveal_dl + 3600
         record = {
             "project": "SemanticConflictVCG",
-            "network": {"name": "GenLayer StudioNet", "chain_id": 61999, "rpc": RPC, "explorer": EXPLORER},
+            "revision": "v2-bidder-eligibility",
+            "historical_v1_manifest": "deployments/historical-v1-studionet-release.json",
+            "network": {"name": "GenLayer StudioNet", "chain_id": chain_id_int, "rpc": RPC, "explorer": EXPLORER},
             "source": {
                 "repo": f"https://github.com/{REPO_SLUG}",
-                "deployed_commit": PINNED_FIXTURE_COMMIT,
-                "local_head_at_run": git_commit,
+                "deployed_commit": PINNED_SOURCE_COMMIT,
                 "contract_path": "contracts/semantic_conflict_vcg.py",
-                "pinned_source_url": f"https://github.com/{REPO_SLUG}/blob/{PINNED_FIXTURE_COMMIT}/contracts/semantic_conflict_vcg.py",
+                "pinned_source_url": f"https://github.com/{REPO_SLUG}/blob/{PINNED_SOURCE_COMMIT}/contracts/semantic_conflict_vcg.py",
+                "pinned_raw_url": raw_gh_url,
                 "git_blob_hash": git_blob,
                 "local_sha256": local_sha,
                 "local_bytes": len(source_bytes),
@@ -331,6 +346,7 @@ def main() -> None:
                 "genlayer_py_live": "0.19.2",
                 "genlayer_test_direct": "0.30.0rc2",
                 "genvm_linter": "0.11.1rc2",
+                "pytest": "9.1.1",
             },
             "actors": {role: acc.address.lower() for role, acc in accounts.items()},
             "deadlines": {
@@ -342,7 +358,7 @@ def main() -> None:
                 "adjudication_deadline_iso": iso(adj_dl),
             },
             "constructor_args": [
-                "hall-2027-06-15-live",
+                "hall-2027-06-15-v2-live",
                 RESOURCE_DESCRIPTION,
                 CONFLICT_CHARTER,
                 iso(commit_dl),
@@ -356,14 +372,9 @@ def main() -> None:
         }
         save_state(record)
 
-    # 1. Deploy and verify deployed bytecode == local source == pinned Git blob
+    # 1. Deploy and verify byte identity across RPC, local, and GitHub raw
     dep_row = send_and_record(
-        record,
-        "01_deploy",
-        clients["owner"],
-        method="deploy",
-        args=record["constructor_args"],
-        source_bytes=source_bytes,
+        record, "01_deploy", clients["owner"], method="deploy", args=record["constructor_args"], source_bytes=source_bytes
     )
     contract_addr = dep_row["contract_address"]
     deployed_raw = decode_contract_code(rpc("gen_getContractCode", [contract_addr]))
@@ -373,7 +384,8 @@ def main() -> None:
         "address": contract_addr,
         "explorer_url": f"{EXPLORER}/address/{contract_addr}",
         "deployed_sha256": deployed_sha,
-        "byte_identical_to_local_and_git_blob": True,
+        "deployed_bytes": len(deployed_raw),
+        "byte_identical_to_local_and_github_raw": True,
     }
     record["readbacks"]["after_deploy"] = {
         "auction": read_final(clients["owner"], contract_addr, "get_auction"),
@@ -381,51 +393,56 @@ def main() -> None:
     }
     save_state(record)
 
-    # Prepare 4 bidder specifications pinned to GitHub commit SHA
+    # 5 bidders: P1=60 (dep 80), P2=50, P3=90, P4=120 (mismatched digest -> SOURCE_INVALID), P5=35 (eligible, UNCLEAR with P1/P2)
     bidder_specs = [
-        ("p1", 60, 80, "p1_morning_recital.txt"),
-        ("p2", 50, 50, "p2_afternoon_workshop.txt"),
-        ("p3", 90, 90, "p3_fullday_rigging.txt"),
-        ("p4", 70, 70, "p4_ambiguous_tbd.txt"),
+        ("p1", 60, 80, "p1_morning_recital.txt", False),
+        ("p2", 50, 50, "p2_afternoon_workshop.txt", False),
+        ("p3", 90, 90, "p3_fullday_rigging.txt", False),
+        ("p4", 120, 120, "p4_ambiguous_tbd.txt", True),
+        ("p5", 35, 35, "p5_midday_hvac_test.txt", False),
     ]
     spec_map = {}
-    for role, bid, dep, fname in bidder_specs:
+    for role, bid, dep, fname, bad_digest in bidder_specs:
         raw = (FIXTURES_DIR / fname).read_bytes()
-        sha = "sha256:" + hashlib.sha256(raw).hexdigest()
-        url = f"https://raw.githubusercontent.com/{REPO_SLUG}/{PINNED_FIXTURE_COMMIT}/fixtures/{fname}"
-        spec_map[role] = {"bid": bid, "deposit": dep, "url": url, "sha": sha, "raw_bytes": len(raw)}
-        record["fixtures"][role] = {"file": fname, "url": url, "sha256": sha, "raw_bytes": len(raw), "bid_units": bid, "deposit_units": dep}
+        real_sha = "sha256:" + hashlib.sha256(raw).hexdigest()
+        declared_sha = "sha256:" + ("1" * 64) if bad_digest else real_sha
+        url = f"https://raw.githubusercontent.com/{REPO_SLUG}/{PINNED_SOURCE_COMMIT}/fixtures/{fname}"
+        spec_map[role] = {"bid": bid, "deposit": dep, "url": url, "sha": declared_sha, "actual_sha": real_sha, "raw_bytes": len(raw)}
+        record["fixtures"][role] = {
+            "file": fname,
+            "url": url,
+            "declared_sha256": declared_sha,
+            "actual_sha256": real_sha,
+            "intentional_digest_mismatch": bad_digest,
+            "raw_bytes": len(raw),
+            "bid_units": bid,
+            "deposit_units": dep,
+        }
     save_state(record)
 
-    # 2. Sealed commits from 4 distinct bidders
-    for idx, (role, bid, dep, _) in enumerate(bidder_specs, start=2):
+    # 2. Sealed commits from all 5 bidders
+    for idx, (role, bid, dep, _, _) in enumerate(bidder_specs, start=2):
         sp = spec_map[role]
         salt = sec["salts"][role]
         commit_hash = read_final(
             clients[role], contract_addr, "get_commitment_hash", [bid, sp["url"], sp["sha"], salt]
         )
-        send_and_record(
-            record,
-            f"{idx:02d}_commit_{role}",
-            clients[role],
-            method="commit_bid",
-            args=[commit_hash, dep],
-        )
+        send_and_record(record, f"{idx:02d}_commit_{role}", clients[role], method="commit_bid", args=[commit_hash, dep])
     record["readbacks"]["after_commits"] = {
         "auction": read_final(clients["owner"], contract_addr, "get_auction"),
         "accounting": read_final(clients["owner"], contract_addr, "get_accounting"),
     }
-    assert record["readbacks"]["after_commits"]["accounting"]["deposits_in"] == 290
+    assert record["readbacks"]["after_commits"]["accounting"]["deposits_in"] == 375
     save_state(record)
 
-    # 3. Wait until reveal window opens
+    # 3. Wait past commit_deadline
     wait_until_chain_time(record["deadlines"]["commit_deadline_ts"], "commit_deadline")
 
-    # 4. EXPECTED FAILURE 1: Forged reveal (wrong bid 61 instead of committed 60)
+    # 4. EXPECTED FAILURE: Forged reveal by P1 (wrong bid 61 vs 60)
     sp1 = spec_map["p1"]
     send_and_record(
         record,
-        "06_expected_fail_forged_reveal_p1",
+        "07_expected_fail_forged_reveal_p1",
         clients["p1"],
         method="reveal_bid",
         args=[61, sp1["url"], sp1["sha"], sec["salts"]["p1"]],
@@ -434,8 +451,8 @@ def main() -> None:
         expected_error_hint="reveal does not match bidder-bound commitment",
     )
 
-    # 5. Valid reveals from all 4 bidders
-    for idx, (role, bid, _, _) in enumerate(bidder_specs, start=7):
+    # 5. Valid reveals from all 5 bidders
+    for idx, (role, bid, _, _, _) in enumerate(bidder_specs, start=8):
         sp = spec_map[role]
         send_and_record(
             record,
@@ -445,58 +462,76 @@ def main() -> None:
             args=[bid, sp["url"], sp["sha"], sec["salts"][role]],
             redacted_args=[bid, sp["url"], sp["sha"], "REDACTED_SALT"],
         )
-    record["readbacks"]["after_reveals"] = {
-        role: read_final(clients["owner"], contract_addr, "get_bid", [accounts[role].address])
-        for role in ("p1", "p2", "p3", "p4")
-    }
     save_state(record)
 
-    # 6. Wait until adjudication opens
+    # 6. Wait past reveal_deadline
     wait_until_chain_time(record["deadlines"]["reveal_deadline_ts"], "reveal_deadline")
 
-    # 7. EXPECTED FAILURE 2: Premature settle before pairs adjudicated
+    # 7. EXPECTED FAILURE: Premature settle before bidder eligibility
     send_and_record(
         record,
-        "11_expected_fail_premature_settle",
+        "13_expected_fail_premature_settle",
         clients["outsider"],
         method="settle",
         args=[],
         expected_failure=True,
-        expected_error_hint="must be adjudicated before settlement",
+        expected_error_hint="must complete eligibility adjudication",
     )
 
-    # 8. Permissionless pairwise blind semantic conflict adjudications (6 pairs)
+    # 8. Permissionless bidder-level eligibility adjudication for all 5 revealed bidders
+    expected_elig = [
+        ("p1", True, "ELIGIBLE", "JUDGED"),
+        ("p2", True, "ELIGIBLE", "JUDGED"),
+        ("p3", True, "ELIGIBLE", "JUDGED"),
+        ("p4", False, "INELIGIBLE", "SOURCE_INVALID"),
+        ("p5", True, "ELIGIBLE", "JUDGED"),
+    ]
+    for idx, (role, exp_flag, exp_verdict, exp_reason) in enumerate(expected_elig, start=14):
+        b_addr = accounts[role].address
+        send_and_record(
+            record, f"{idx:02d}_adjudicate_bidder_{role}", clients["outsider"], method="adjudicate_bidder", args=[b_addr]
+        )
+        st = read_final(clients["owner"], contract_addr, "get_bidder_assessment", [b_addr])
+        record["readbacks"][f"bidder_{role}"] = st
+        save_state(record)
+        print(f"[VCG-v2] Bidder {role} eligible={st['eligible']} eligibility={st['eligibility']} reason={st['reason_code']}", flush=True)
+        if st["eligible"] != exp_flag or st["eligibility"] != exp_verdict or st["reason_code"] != exp_reason:
+            raise RuntimeError(f"STOPPING: unexpected live bidder eligibility for {role}: {st}")
+
+    # 9. EXPECTED FAILURE: Pair adjudication involving ineligible P4 blocked
+    send_and_record(
+        record,
+        "19_expected_fail_pair_with_ineligible_p4",
+        clients["outsider"],
+        method="adjudicate_pair",
+        args=[accounts["p1"].address, accounts["p4"].address],
+        expected_failure=True,
+        expected_error_hint="independently eligible bidders",
+    )
+
+    # 10. Permissionless pairwise blind adjudications for all 6 eligible pairs ({P1, P2, P3, P5})
     expected_pairs = [
         ("p1", "p2", "COMPATIBLE"),
         ("p1", "p3", "MUTUALLY_EXCLUSIVE"),
         ("p2", "p3", "MUTUALLY_EXCLUSIVE"),
-        ("p1", "p4", "UNCLEAR"),
-        ("p2", "p4", "UNCLEAR"),
-        ("p3", "p4", "UNCLEAR"),
+        ("p3", "p5", "MUTUALLY_EXCLUSIVE"),
+        ("p1", "p5", "UNCLEAR"),
+        ("p2", "p5", "UNCLEAR"),
     ]
-    for idx, (ra, rb, exp_verdict) in enumerate(expected_pairs, start=12):
-        addr_a = accounts[ra].address
-        addr_b = accounts[rb].address
-        send_and_record(
-            record,
-            f"{idx:02d}_adjudicate_{ra}_{rb}",
-            clients["outsider"],
-            method="adjudicate_pair",
-            args=[addr_a, addr_b],
-        )
-        pair_state = read_final(clients["owner"], contract_addr, "get_pair", [addr_a, addr_b])
-        record["readbacks"][f"pair_{ra}_{rb}"] = pair_state
+    for idx, (ra, rb, exp_verdict) in enumerate(expected_pairs, start=20):
+        aa, ab = accounts[ra].address, accounts[rb].address
+        send_and_record(record, f"{idx:02d}_adjudicate_pair_{ra}_{rb}", clients["outsider"], method="adjudicate_pair", args=[aa, ab])
+        pst = read_final(clients["owner"], contract_addr, "get_pair", [aa, ab])
+        record["readbacks"][f"pair_{ra}_{rb}"] = pst
         save_state(record)
-        print(f"[VCG] Pair ({ra}, {rb}) verdict={pair_state['verdict']} (expected {exp_verdict})", flush=True)
-        if pair_state["verdict"] != exp_verdict:
-            raise RuntimeError(
-                f"STOPPING: unexpected live verdict for ({ra},{rb}): got {pair_state['verdict']}, expected {exp_verdict}"
-            )
+        print(f"[VCG-v2] Pair ({ra}, {rb}) verdict={pst['verdict']} (expected {exp_verdict})", flush=True)
+        if pst["verdict"] != exp_verdict:
+            raise RuntimeError(f"STOPPING: unexpected live pair verdict for ({ra},{rb}): {pst}")
 
-    # 9. EXPECTED FAILURE 3: Duplicate pair adjudication (reversed order)
+    # 11. EXPECTED FAILURE: Reversed duplicate pair (P2, P1)
     send_and_record(
         record,
-        "18_expected_fail_duplicate_pair_p2_p1",
+        "26_expected_fail_duplicate_pair_p2_p1",
         clients["outsider"],
         method="adjudicate_pair",
         args=[accounts["p2"].address, accounts["p1"].address],
@@ -504,36 +539,37 @@ def main() -> None:
         expected_error_hint="pair has already been adjudicated",
     )
 
-    # 10. Permissionless settle() -> deterministic MWIS + exact VCG pricing
-    send_and_record(record, "19_settle", clients["outsider"], method="settle", args=[])
+    # 12. Permissionless settle()
+    send_and_record(record, "27_settle", clients["outsider"], method="settle", args=[])
     settlement = read_final(clients["owner"], contract_addr, "get_settlement")
-    acct_settled = read_final(clients["owner"], contract_addr, "get_accounting")
     record["readbacks"]["after_settle"] = {
         "auction": read_final(clients["owner"], contract_addr, "get_auction"),
         "conflict_graph": read_final(clients["owner"], contract_addr, "get_conflict_graph"),
         "settlement": settlement,
-        "accounting": acct_settled,
+        "accounting": read_final(clients["owner"], contract_addr, "get_accounting"),
     }
     save_state(record)
 
-    p1_addr = accounts["p1"].address.lower()
-    p2_addr = accounts["p2"].address.lower()
-    p3_addr = accounts["p3"].address.lower()
-    p4_addr = accounts["p4"].address.lower()
-    assert sorted(settlement["winners"]) == sorted([p1_addr, p2_addr])
+    p1a, p2a, p3a, p4a, p5a = [accounts[r].address.lower() for r in ("p1", "p2", "p3", "p4", "p5")]
+    assert sorted(settlement["eligible_bidders"]) == sorted([p1a, p2a, p3a, p5a])
+    assert [row["bidder"] for row in settlement["ineligible_bidders"]] == [p4a]
+    assert sorted(settlement["winners"]) == sorted([p1a, p2a])
     assert settlement["total_winning_weight"] == 110
-    assert settlement["vcg_prices"] == {p1_addr: 40, p2_addr: 30}
+    assert settlement["vcg_prices"] == {p1a: 40, p2a: 30}
     assert settlement["vcg_revenue_units"] == 70
-    assert settlement["refunds"] == {p1_addr: 40, p2_addr: 20, p3_addr: 90, p4_addr: 70}
+    assert settlement["refunds"] == {p1a: 40, p2a: 20, p3a: 90, p4a: 120, p5a: 35}
+    for w in (p1a, p2a):
+        assert p4a not in settlement["counterfactuals"][w]["without_winner_subset"]
+        assert settlement["counterfactuals"][w]["without_winner_weight"] == 90
 
-    # 11. Pull withdrawals by all 4 bidders
-    for idx, role in enumerate(("p1", "p2", "p3", "p4"), start=20):
+    # 13. Pull withdrawals by all 5 bidders
+    for idx, role in enumerate(("p1", "p2", "p3", "p4", "p5"), start=28):
         send_and_record(record, f"{idx:02d}_withdraw_{role}", clients[role], method="withdraw", args=[])
 
-    # 12. EXPECTED FAILURE 4: Replay withdrawal by p1
+    # 14. EXPECTED FAILURE: Replay withdrawal by P1
     send_and_record(
         record,
-        "24_expected_fail_replay_withdraw_p1",
+        "33_expected_fail_replay_withdraw_p1",
         clients["p1"],
         method="withdraw",
         args=[],
@@ -545,18 +581,19 @@ def main() -> None:
     record["readbacks"]["final"] = {
         "auction": read_final(clients["owner"], contract_addr, "get_auction"),
         "accounting": final_acct,
-        "bids": {role: read_final(clients["owner"], contract_addr, "get_bid", [accounts[role].address]) for role in ("p1", "p2", "p3", "p4")},
+        "bids": {role: read_final(clients["owner"], contract_addr, "get_bid", [accounts[role].address]) for role in ("p1", "p2", "p3", "p4", "p5")},
     }
     assert final_acct["conserved"] is True
-    assert final_acct["held_for_refund_units"] == 0
-    assert final_acct["refunded_units"] == 220
+    assert final_acct["deposits_in"] == 375
     assert final_acct["vcg_revenue_units"] == 70
+    assert final_acct["refunded_units"] == 305
+    assert final_acct["held_for_refund_units"] == 0
     record["completed_at_utc"] = iso()
     save_state(record)
 
     MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_OUT.write_text(json.dumps(record, indent=2, default=str) + "\n", encoding="utf-8", newline="\n")
-    print("[VCG] ALL LIVE SCENARIOS AND EXPECTED FAILURES PASSED!", flush=True)
+    print("[VCG-v2] ALL 33 LIVE TRANSACTIONS AND VERIFICATIONS PASSED!", flush=True)
 
 
 if __name__ == "__main__":
